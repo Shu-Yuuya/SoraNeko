@@ -7,7 +7,7 @@ using System.Windows.Forms;
 using System.Collections.Generic;
 [assembly:AssemblyTitle("Sora")]
 [assembly:AssemblyProduct("Sora")]
-[assembly:AssemblyVersion("2.7.1.0")]
+[assembly:AssemblyVersion("2.7.2.0")]
 class Sora {
  static string Extract(string folder) {
   Directory.CreateDirectory(folder);
@@ -33,7 +33,7 @@ class Sora {
  [STAThread] static int Main(string[] args){
   try {
    bool verify=args.Length==1&&args[0]=="--extract";
-   string dir=verify?AppDomain.CurrentDomain.BaseDirectory:Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SoraCat","Kuro-2.7.1");
+   string dir=verify?AppDomain.CurrentDomain.BaseDirectory:Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SoraCat","Soft-2.7.2");
    string file=Extract(dir);
    if(verify)return 0;
    foreach(string browser in Browsers()){
