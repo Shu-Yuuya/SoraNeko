@@ -1,5 +1,5 @@
 
-const jp={"收起勺子":"スプーンをしまう","投喂":"おやつ","三文鱼来啦！":"サーモンだよ！","吃光啦，喵～":"ごちそうさま、にゃ～","♫ 音乐":"♫ 音楽","♫ 音乐关":"♫ 音楽オフ","音乐音量":"音楽の音量","猫咪品种":"猫種","伯曼猫":"バーマン","英短蓝猫":"ブリショー","橘白美短":"茶白アメショ","后空翻":"バク宙","起飞！":"ジャンプ！","看好了，只翻一次！":"見ててね、一回だけだよ！","稳稳落地！":"着地成功！","叫小空": "ソラを呼ぶ", "静音": "ミュート", "小空的音量": "ソラの音量", "摸摸头": "頭をなでる", "挠下巴": "あごをなでる", "击掌": "ハイタッチ", "逗猫棒": "猫じゃらし", "打个盹": "お昼寝", "设置与来源": "設定・クレジット", "动画进度": "アニメーションの再生位置", "关闭跟随": "視線追従をオフ", "暂停动作": "一時停止", "显示骨架": "ボーンを表示", "正面": "正面", "侧面": "横から", "复位": "視点を戻す", "关闭描边": "輪郭線をオフ", "自动旋转": "自動回転", "导出基础 GLB": "基本モデルを保存（GLB）", "实录来源 · Wikimedia Commons": "録音素材 · Wikimedia Commons", "摸头采用 Dan Crosby 的短叫，挠下巴采用 Tobias Puderer 的长叫。猫叫经剪辑、滤波、重采样及音量调整，录音改编沿用": "頭をなでたときの短い鳴き声は Dan Crosby、あごをかいたときの長い鳴き声は Tobias Puderer による録音です。鳴き声は切り出し、フィルター処理、リサンプリング、音量調整を行いました。加工後の音源にも同じライセンスを適用しています。", "· Mysid，公有领域。仅在打盹时播放，经过滤波与交叉淡化处理。": "· Mysid（パブリックドメイン）。フィルター処理とクロスフェードを施し、お昼寝のときだけ再生します。", "Sora · 静态预览": "Sora · 静止画プレビュー", "开启跟随": "視線追従をオン", "开启声音": "ミュート解除", "音频不可用": "音声を再生できません", "小空听到你啦": "ソラが気づいたよ", "轻点小空，叫醒它": "ソラをタップして起こそう", "摸头、挠下巴或碰前爪 · 拖动空白处旋转": "頭・あご・前足にタッチ · 背景をドラッグして回転", "收起逗猫棒": "猫じゃらしをしまう", "啪！和小空击掌了": "ソラとハイタッチ！", "小空抬起了下巴…": "ソラがあごを上げたよ", "叫醒小空": "ソラを起こす", "播放动作": "再生", "隐藏骨架": "ボーンを隠す", "开启描边": "輪郭線をオン", "暂停": "回転を止める", "小空陪伴 · Sora": "ソラといっしょ · Sora", "小空": "ソラ"},rev=new Map(Object.entries(jp).map(([a,b])=>[b,a]))
+const jp={"拖动空白处旋转":"背景をドラッグして回転","收起勺子":"スプーンをしまう","投喂":"おやつ","三文鱼来啦！":"サーモンだよ！","吃光啦，喵～":"ごちそうさま、にゃ～","♫ 音乐":"♫ 音楽","♫ 音乐关":"♫ 音楽オフ","音乐音量":"音楽の音量","猫咪品种":"猫種","伯曼猫":"バーマン","英短蓝猫":"ブリショー","橘白美短":"茶白アメショ","后空翻":"バク宙","起飞！":"ジャンプ！","看好了，只翻一次！":"見ててね、一回だけだよ！","稳稳落地！":"着地成功！","叫小空": "ソラを呼ぶ", "静音": "ミュート", "小空的音量": "ソラの音量", "摸摸头": "頭をなでる", "挠下巴": "あごをなでる", "击掌": "ハイタッチ", "逗猫棒": "猫じゃらし", "打个盹": "お昼寝", "设置与来源": "設定・クレジット", "动画进度": "アニメーションの再生位置", "关闭跟随": "視線追従をオフ", "暂停动作": "一時停止", "显示骨架": "ボーンを表示", "正面": "正面", "侧面": "横から", "复位": "視点を戻す", "关闭描边": "輪郭線をオフ", "自动旋转": "自動回転", "导出基础 GLB": "基本モデルを保存（GLB）", "实录来源 · Wikimedia Commons": "録音素材 · Wikimedia Commons", "摸头采用 Dan Crosby 的短叫，挠下巴采用 Tobias Puderer 的长叫。猫叫经剪辑、滤波、重采样及音量调整，录音改编沿用": "頭をなでたときの短い鳴き声は Dan Crosby、あごをかいたときの長い鳴き声は Tobias Puderer による録音です。鳴き声は切り出し、フィルター処理、リサンプリング、音量調整を行いました。加工後の音源にも同じライセンスを適用しています。", "· Mysid，公有领域。仅在打盹时播放，经过滤波与交叉淡化处理。": "· Mysid（パブリックドメイン）。フィルター処理とクロスフェードを施し、お昼寝のときだけ再生します。", "Sora · 静态预览": "Sora · 静止画プレビュー", "开启跟随": "視線追従をオン", "开启声音": "ミュート解除", "音频不可用": "音声を再生できません", "小空听到你啦": "ソラが気づいたよ", "轻点小空，叫醒它": "ソラをタップして起こそう", "摸头、挠下巴或碰前爪 · 拖动空白处旋转": "頭・あご・前足にタッチ · 背景をドラッグして回転", "收起逗猫棒": "猫じゃらしをしまう", "啪！和小空击掌了": "ソラとハイタッチ！", "小空抬起了下巴…": "ソラがあごを上げたよ", "叫醒小空": "ソラを起こす", "播放动作": "再生", "隐藏骨架": "ボーンを隠す", "开启描边": "輪郭線をオン", "暂停": "回転を止める", "小空陪伴 · Sora": "ソラといっしょ · Sora", "小空": "ソラ"},rev=new Map(Object.entries(jp).map(([a,b])=>[b,a]))
 let lang=(navigator.language||'').startsWith('ja')?'ja':'zh'
 try{let n=localStorage.getItem('sora-lang');if(n==='ja'||n==='zh')lang=n}catch{}
 function tr(key){return lang==='ja'?(jp[key]||key):key}
@@ -83,7 +83,7 @@ function pointer(e){
 }
 
 const $=id=>document.getElementById(id), tip=$('tip'),fx=$('fx'),ctx=fx.getContext('2d')
-const bank={lick3:"{{asset:audio/lick3.wav}}",lick4:"{{asset:audio/lick4.wav}}",lick5:"{{asset:audio/lick5.wav}}",music:"{{asset:audio/window-seat.wav}}",lick0:"{{asset:audio/lick0.wav}}",lick1:"{{asset:audio/lick1.wav}}",lick2:"{{asset:audio/lick2.wav}}","hello": "{{asset:audio/hello.wav}}", "wake": "{{asset:audio/wake.wav}}", "paw": "{{asset:audio/paw.wav}}", "play": "{{asset:audio/play.wav}}", "hello2": "{{asset:audio/hello2.wav}}", "caught": "{{asset:audio/caught.wav}}", "purr": "{{asset:audio/purr.wav}}", "head": "{{asset:audio/head.wav}}", "chin": "{{asset:audio/chin.wav}}"}
+const bank={lick6:"{{asset:audio/lick6.wav}}",lick7:"{{asset:audio/lick7.wav}}",lick8:"{{asset:audio/lick8.wav}}",lick3:"{{asset:audio/lick3.wav}}",lick4:"{{asset:audio/lick4.wav}}",lick5:"{{asset:audio/lick5.wav}}",music:"{{asset:audio/window-seat.wav}}",lick0:"{{asset:audio/lick0.wav}}",lick1:"{{asset:audio/lick1.wav}}",lick2:"{{asset:audio/lick2.wav}}","hello": "{{asset:audio/hello.wav}}", "wake": "{{asset:audio/wake.wav}}", "paw": "{{asset:audio/paw.wav}}", "play": "{{asset:audio/play.wav}}", "hello2": "{{asset:audio/hello2.wav}}", "caught": "{{asset:audio/caught.wav}}", "purr": "{{asset:audio/purr.wav}}", "head": "{{asset:audio/head.wav}}", "chin": "{{asset:audio/chin.wav}}"}
 const levels={"hello": [0.123, 0.192, 0.212, 0.205, 0.224, 0.261, 0.145, 0.267, 0.593, 0.84, 0.997, 1.0, 0.954, 1.0, 0.968, 0.859, 0.82, 0.776, 0.763, 0.756, 0.744, 0.767, 0.89, 1.0, 0.894, 0.67, 0.526, 0.482, 0.474, 0.446, 0.392, 0.313, 0.259, 0.224, 0.122, 0.048, 0.006], "wake": [0.069, 0.102, 0.141, 0.222, 0.284, 0.881, 1.0, 1.0, 1.0, 0.988, 0.942, 0.958, 0.982, 1.0, 0.982, 0.977, 0.983, 0.936, 0.873, 0.812, 0.779, 0.783, 0.801, 0.834, 0.852, 0.864, 0.785, 0.665, 0.625, 0.581, 0.57, 0.541, 0.504, 0.457, 0.418, 0.406, 0.359, 0.26, 0.2, 0.089, 0.07, 0.052, 0.024, 0.004], "paw": [0.149, 0.266, 0.317, 0.393, 0.364, 0.356, 0.286, 0.592, 0.494, 0.73, 0.958, 1.0, 1.0, 1.0, 0.992, 0.884, 0.828, 0.677, 0.619, 0.605, 0.582, 0.409, 0.337, 0.299, 0.254, 0.175, 0.089, 0.025, 0.003], "play": [0.111, 0.159, 0.16, 0.165, 0.161, 0.175, 0.2, 0.398, 0.44, 0.441, 0.542, 0.692, 0.853, 0.983, 1.0, 1.0, 0.977, 1.0, 0.998, 0.859, 0.713, 0.738, 0.752, 0.76, 0.801, 0.82, 0.699, 0.507, 0.406, 0.282, 0.221, 0.21, 0.28, 0.117, 0.049, 0.025, 0.007], "hello2": [0.132, 0.186, 0.193, 0.215, 0.252, 0.256, 0.221, 0.697, 0.791, 0.851, 0.888, 0.901, 0.937, 1.0, 1.0, 0.976, 1.0, 0.869, 0.757, 0.752, 0.756, 0.737, 0.605, 0.479, 0.434, 0.323, 0.189, 0.168, 0.14, 0.175, 0.097, 0.018], "caught": [0.101, 0.264, 0.16, 0.27, 0.541, 0.802, 0.925, 0.968, 0.944, 0.941, 0.883, 0.852, 0.874, 0.859, 0.901, 1.0, 1.0, 1.0, 0.866, 0.613, 0.365, 0.269, 0.217, 0.236, 0.206, 0.163, 0.074, 0.0], "head": [0.101, 0.264, 0.16, 0.27, 0.541, 0.802, 0.925, 0.968, 0.944, 0.941, 0.883, 0.852, 0.874, 0.859, 0.901, 1.0, 1.0, 1.0, 0.866, 0.613, 0.365, 0.269, 0.217, 0.236, 0.206, 0.163, 0.074, 0.0], "chin": [0.069, 0.102, 0.141, 0.222, 0.284, 0.881, 1.0, 1.0, 1.0, 0.988, 0.942, 0.958, 0.982, 1.0, 0.982, 0.977, 0.983, 0.936, 0.873, 0.812, 0.779, 0.783, 0.801, 0.834, 0.852, 0.864, 0.785, 0.665, 0.625, 0.581, 0.57, 0.541, 0.504, 0.457, 0.418, 0.406, 0.359, 0.26, 0.2, 0.089, 0.07, 0.052, 0.024, 0.004]}
 const muteBtn=$('muteBtn'),volume=$('volume'),callBtn=$('callBtn')
 let ac,master,muted=false,cache={},bed=null,bedName='',voice=null,seq=0,callAge=4,openMouth=0
@@ -144,8 +144,24 @@ muteBtn.onclick=()=>{unlock();muted=!muted;if(!+volume.value){volume.value=55;mu
 volume.oninput=()=>{unlock();muted=false;level()}
 function buffer(id){
  if(!cache[id]){
- let s=atob(bank[id]),buf=ac.createBuffer(1,s.length/2,24000),d=buf.getChannelData(0)
- for(let i=0;i<d.length;i++){let v=s.charCodeAt(2*i)+256*s.charCodeAt(2*i+1);d[i]=(v>32767?v-65536:v)/32768}
+ const s=atob(bank[id]),stereo=id.startsWith('lick'),channels=stereo?2:1
+ const frames=s.length/(2*channels),buf=ac.createBuffer(channels,frames,stereo?44100:24000)
+ for(let ch=0;ch<channels;ch++){
+  const d=buf.getChannelData(ch)
+  for(let i=0,k=ch*2;i<frames;i++,k+=channels*2){
+   const v=s.charCodeAt(k)+256*s.charCodeAt(k+1)
+   d[i]=(v>32767?v-65536:v)/32768
+  }
+ }
+ if(stereo){
+  const l=buf.getChannelData(0),r=buf.getChannelData(1),curve=[]
+  for(let i=0;i<frames;i+=882){
+   let sum=0
+   for(let j=i;j<Math.min(frames,i+882);j++)sum+=l[j]*l[j]+r[j]*r[j]
+   curve.push(Math.min(1,Math.sqrt(sum/1764)*10))
+  }
+  levels[id]=curve
+ }
  cache[id]=buf
  }
  return cache[id]
@@ -357,24 +373,17 @@ const feedBtn=$('feed')
 let tray,mealView,mealSpin,clipIndex=0
 function mouthPoint(){return project(5,.02,.035,.84)}
 function parkSpoon(){
+ oneBite=false
  const [x,y,r]=mouthPoint()
  tray.x=tray.gx=Math.min(c.clientWidth-.4*r,x+1.16*r)
  tray.y=tray.gy=y+.61*r
  tray.input=false;tray.dwell=0
 }
 function steerFood(e){
+ oneBite=false
  const [x,y,r]=mouthPoint()
  tray.gx=e.clientX;tray.gy=e.clientY-(e.pointerType==='touch'?Math.min(44,.39*r):0)
  tray.input=true
-}
-function mealLabel(){
- const ja=lang==='ja'
- let message=tray.n===3?(ja?'ごちそうさま！':'吃光啦，喵～'):
-  tray.age<.65?(ja?'もぐもぐ…':'吧唧吧唧…'):
-  tray.dwell>0?(ja?'そのまま…':'停一下，闻闻看…'):
-  (ja?'スプーンを口元へ':'移动勺子到嘴边')
- const value=message+'  ·  '+(ja?'食べた数 ':'已吃 ')+tray.total+(ja?' 口':' 口')
- if(tip.textContent!==value)tip.textContent=value
 }
 function mealUI(on){
  document.querySelectorAll('#auto,#motion,#seek,details button[onclick]').forEach(b=>b.disabled=on)
@@ -384,7 +393,7 @@ function mealUI(on){
 }
 function finishMeal(){
  if(!feeding)return
- feeding=false;aim=false;focus=tx=ty=openMouth=bob=lean=bliss=0
+ oneBite=false;feeding=false;aim=false;focus=tx=ty=openMouth=bob=lean=bliss=0
  if(tray.track&&ac)fadeOut(tray.track,.09)
  ;[a,h,z]=mealView;toggle(mealSpin);mealUI(false);help();pose(time);draw()
 }
@@ -395,14 +404,16 @@ feedBtn.onclick=()=>{
  clearCalls(.08);pawAge=3;chin=0;callAge=4;drag=aim=false;focus=openMouth=0
  a=0;h=.11;z=1.05;pose(time)
  tray={n:0,total:0,age:5,track:null,dock:0,near:0}
- feeding=true;mealTime=0;parkSpoon();mealUI(true);mealLabel();draw()
+ feeding=true;mealTime=0;parkSpoon();mealUI(true);refreshBubble();draw()
 }
 document.addEventListener('keydown',e=>{if(e?.key==='Escape')finishMeal()})
 function bite(){
+ if(oneBite){tray.input=false;tray.gx=tray.x;tray.gy=tray.y}
  tray.n++;tray.total++;tray.age=0;tray.dwell=0
  if(ac&&ac.state==='running'){
   tray.track=sound('lick'+clipIndex)
-  clipIndex=(clipIndex+1)%6
+  tray.track.gain.gain.value=1.84
+  clipIndex=(clipIndex+1)%9
  }
 }
 function updateMeal(dt){
@@ -413,6 +424,10 @@ function updateMeal(dt){
  const t=tray.age
  if(tray.n===3&&t>1.64){
   tray.n=0;tray.track=null;parkSpoon();mealTime=0
+ }
+ if(oneBite){
+  if(tray.input===false&&tray.age<.72){if(t>.26)parkSpoon()}
+  else {const [x,y]=mouthPoint();tray.gx=x;tray.gy=y;tray.input=true}
  }
  const [x,y,r]=mouthPoint(),k=1-Math.exp(-dt*19)
  tray.x+=(tray.gx-tray.x)*k;tray.y+=(tray.gy-tray.y)*k
@@ -434,7 +449,13 @@ function updateMeal(dt){
  bliss=tray.n===3?ease((u-.42)/.3)*ease((1.51-u)/.45):0
  bob=ease((u+.07)/.2)*ease((.38-u)/.26)+.42*ease((u-.32)/.13)*ease((.68-u)/.23)
  openMouth=.83*Math.max(ease(tray.dwell/.19),ease((.165-u)/.12))+.32*ease((u-.28)/.115)*ease((.535-u)/.14)
- mealLabel()
+ const curve=tray.track&&levels[tray.track.id]
+ if(curve&&u<.68){
+  const i=Math.floor(u*50),f=u*50-i
+  const pulse=(curve[i]||0)*(1-f)+(curve[i+1]||0)*f
+  openMouth=Math.min(.96,openMouth+.26*pulse)
+  bob+=.13*pulse
+ }
 }
 function mealFeedback(){
  const [x,y,r]=mouthPoint(),u=tray.age
@@ -645,7 +666,7 @@ function combine(q,angles){
  }
  return q
 }
-function help(){tip.textContent=game?scoreText(count):sleeping?tr("轻点小空，叫醒它"):tr("摸头、挠下巴或碰前爪 · 拖动空白处旋转")}
+function help(){if(feeding||ft<duration)return;tip.textContent=game?scoreText(count):sleeping?tr("轻点小空，叫醒它"):tr("摸头、挠下巴或碰前爪 · 拖动空白处旋转")}
 function wake(){if(sleeping){sleeping=false;syncTouch();talk('wake',.075)}$('nap').textContent=tr("打个盹");help()}
 function endPet(){aim=false;elapsed=3;syncTouch();heart.hidden=true;stroking=false;under=false}
 function toyMode(on){
@@ -850,6 +871,75 @@ breedSelect.onchange=()=>switchBreed(Number(breedSelect.value))
 let preferredBreed=0
 try{preferredBreed=Number(localStorage.getItem('sora-breed'))}catch{}
 switchBreed(preferredBreed)
+// Context-sensitive speech bubble. Use explicit actions so a status update never
+// steals keyboard focus or repeats the previous gesture.
+const bubble=$('bubble'),reply=$('reply'),caption=$('caption')
+let promptIndex=0,previousLine='',oneBite=false
+const prompts=[
+ ['想摸摸我的头吗？','頭をなでてくれる？','摸摸头','頭をなでる',()=>rub.onclick()],
+ ['下巴这里也拜托啦。','あごの下もお願い。','挠下巴','あごをなでる',scratch],
+ ['来碰个爪吧！','ハイタッチしよう！','击掌','ハイタッチ',()=>$('shake').onclick()],
+ ['有点想吃三文鱼了…','サーモン食べたいな…','拿出勺子','スプーンを出す',()=>feedBtn.onclick()],
+ ['陪我追一会儿绒球吧！','ボールを追いかけたいな！','拿出逗猫棒','じゃらしで遊ぶ',()=>$('toy').onclick()]
+]
+function bubbleMode(){
+ return ft<duration?'flip':feeding?'food':sleeping?'nap':game?'toy':elapsed<2.35?'pet':pawAge<1.08?'paw':callAge<1.65?'call':'idle'
+}
+function refreshBubble(){
+ const mode=bubbleMode(),p=prompts[promptIndex],ja=lang==='ja'
+ const say=(zh,jp)=>ja?jp:zh
+ let line=tip.textContent,action='',title=say('小空','ソラ')
+ if(mode==='idle'){
+  line=p[+ja];action=p[2+Number(ja)]
+  title=say('小空想说','ソラのひとこと')
+ }else if(mode==='pet'){
+  line=gesture?say('嗯…就是这里。','ん〜、そこそこ。'):say('呼噜呼噜…好舒服。','ゴロゴロ…気持ちいい。')
+  action=say('再摸一下','もう一度')
+ }else if(mode==='call'||mode==='paw'){
+  line=mode==='call'?say('喵？你叫我呀？','にゃ？ 呼んだ？'):say('啪！碰到啦！','タッチ！')
+  action=say('摸摸头','頭をなでる')
+ }else if(mode==='food'){
+  title=say('已吃 '+tray.total+' 口',tray.total+' 口食べたよ')
+  line=tray.n===3?say('吃光啦，喵～','ごちそうさま！'):tray.age<.65?say('吧唧吧唧…','もぐもぐ…'):tray.dwell>0?say('让我闻闻…','くんくん…'):say('把勺子送到嘴边吧。','スプーンを口元へ。')
+  action=say('喂一口','ひと口あげる')
+ }else if(mode==='nap'){
+  line=say('呼…让我再睡一会儿。','すぅ…もう少しだけ。')
+  action=say('轻轻叫醒','そっと起こす')
+ }else if(mode==='toy'){
+  title=say('抓到 '+count+' 次',count+' 回キャッチ')
+  line=say('把绒球移到我爪边！','前足のそばで振ってね！')
+  action=say('晃一下','ひと振り')
+ }
+ reply.disabled=mode==='food'&&(tray.n===3||tray.age<=.72||oneBite)
+ $('rotateHint').hidden=mode!=='idle'
+ const key=[title,line,action].join('|')
+ if(previousLine===key&&tip.textContent===line)return
+ previousLine=key
+ caption.textContent=title;tip.textContent=line;reply.textContent=action
+ reply.hidden=!action;bubble.classList.toggle('satisfied',mode==='food'&&tray.n===3)
+ if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+  tip.animate?.([{opacity:.6,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:180})
+}
+reply.onclick=()=>{
+ const mode=bubbleMode()
+ if(mode==='flip')return
+ if(mode==='food'){
+  if(tray.n===3||tray.age<=.72||oneBite)return
+  oneBite=true
+ }else if(mode==='toy'){
+  const [x,y,r]=headPoint()
+  target.x=x+(ball.x>x?-.39:.39)*r;target.y=y+1.8*r
+ }else if(mode==='nap')wake()
+ else if(mode==='pet'){if(gesture)scratch();else rub.onclick()}
+ else if(mode==='idle'){
+  const go=prompts[promptIndex][4]
+  promptIndex=(promptIndex+1)%prompts.length
+  go()
+ }else rub.onclick()
+ refreshBubble()
+}
+refreshBubble()
+
 onresize=draw;window.addEventListener?.("resize",()=>{if(feeding)parkSpoon()});draw()
 function tick(now){
  let dt=Math.min(.09,(now-last)/1000)
@@ -857,7 +947,7 @@ function tick(now){
  last=now
  let flipping=ft<duration;updateFlip(dt);let active=elapsed<=2.4;handTime+=dt;pull=active&&ft>=duration?.095*ease(elapsed/.31)*ease((2.4-elapsed)/.39):0
  if(active)elapsed=stroking?Math.min(1.25,elapsed+dt):elapsed+dt
- advance(Math.min(.045,dt));let eating=feeding;updateMeal(dt);mixMusic()
+ advance(Math.min(.045,dt));let eating=feeding;updateMeal(dt);mixMusic();refreshBubble()
  if(playing){time=(time+dt)%8;seek.value=time}
  if(spin&&!game&&!flipping)a+=.52*dt
  let enabled=aim&&(followOn||game||feeding)&&!sleeping&&!spin&&elapsed>2.1,ex=(enabled?tx:0)-lookX,ey=(enabled?ty:0)-lookY

@@ -1,6 +1,6 @@
 process.chdir(require('path').resolve(__dirname,'..','dist'))
 require('fs').mkdirSync('CatWork',{recursive:true})
-const fs=require('fs'),s=fs.readFileSync('SoraBites.html','utf8').split('<script>')[1].split('</script>')[0]
+const fs=require('fs'),s=fs.readFileSync('SoraCozy.html','utf8').split('<script>')[1].split('</script>')[0]
 new Function(s)
 const NodeFilter={SHOW_TEXT:4},state={},localStorage={getItem:n=>state[n],setItem:(n,v)=>state[n]=v}
 let heart={style:{}},rub={style:{},setPointerCapture(){}},follow={}
@@ -10,7 +10,7 @@ class AC{
  constructor(){this.currentTime=0;this.state='running'}
  createGain(){return {gain:{setTargetAtTime(v){this.value=v},cancelScheduledValues(){}},connect(){},disconnect(){}}}
  createBufferSource(){let n={playbackRate:{},connect(){},start(){},stop(){this.stopped=true}};nodes.push(n);return n}
- createBuffer(c,n,r){return {duration:n/r,getChannelData:()=>new Float32Array(n)}}
+ createBuffer(c,n,r){let data=Array.from({length:c},()=>new Float32Array(n));return {duration:n/r,numberOfChannels:c,sampleRate:r,getChannelData:i=>data[i]}}
  suspend(){this.state='suspended';return Promise.resolve()}
  resume(){this.state='running';return Promise.resolve()}
 }
@@ -97,6 +97,16 @@ for(let breed=0;breed<3;breed++){
  $('feed').onclick();$('toy').onclick();check(!feeding&&game,'switch toy');$('toy').onclick()
 }
 console.log('snack tests passed')
+for(let i=0;i<9;i++){
+ const b=buffer('lick'+i)
+ check(b.sampleRate===44100&&b.numberOfChannels===2&&Math.max(...levels['lick'+i])>.3,'stereo')
+}
+setLang('zh');run(100);reply.onclick();run(4);check(elapsed<.5,'bubble pet')
+run(105);feedBtn.onclick();run(20);reply.onclick();run(100)
+check(tray.total===1&&feeding,'one bite')
+setLang('ja');run(3);check(reply.textContent.includes('ひと口'),'ja bubble')
+feedBtn.onclick();$('nap').onclick();run(9);reply.onclick();check(!sleeping,'wake')
+console.log('bubble and stereo passed')
 switchBreed(0);reset(-.43);rub.onclick();run(20);snap(0);scratchBtn.onclick();run(23);snap(1)
 setLang('ja');flipButton.onclick();if(!tip.textContent.includes('見てて'))throw Error('status')
 run(8);snap(2);switchBreed(2);run(18);snap(3);run(12);snap(4);run(11);snap(5);run(16);snap(6);run(23);snap(7)
