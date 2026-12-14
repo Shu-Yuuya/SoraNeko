@@ -252,7 +252,7 @@ const hands=['{{asset:models/HeadPat.glb}}','{{asset:models/ChinScratch.glb}}'].
  return {P,N,C,F,vbo,ibo,out,bytes}
 })
 function placeHand(){
- if(elapsed>=2.4||ft<2.1)return null
+ if(elapsed>=2.4||ft<duration)return null
  let H=world[5],isChin=gesture===1,obj=hands[gesture],{P,N,out}=obj
  let enter=ease(elapsed/.285)*ease((2.4-elapsed)/.38)
  if(enter<.005)return null
@@ -294,36 +294,126 @@ function drawHand(){
  }
  gl.bindBuffer(gl.ARRAY_BUFFER,prev);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ix)
 }
+const takeoff=.48, touchdown=1.32, duration=2.1
 function flipState(t){
- let u=clamp((t-.36)/1.16),arc=4*u*(1-u),prep=ease(t/.21)*ease((.36-t)/.15),landing=ease((t-1.52)/.095)*ease((1.86-t)/.245)
- let tuck=ease(u/.28)*ease((1-u)/.30),wide=ease(t/.36)*ease((2.1-t)/.55)
- let angle=-Math.PI*2*(u-Math.sin(2*Math.PI*u)*.68/(2*Math.PI))
- return {arc,prep,landing,tuck,wide,angle}
+ const ramp=(l,r)=>ease((t-l)/(r-l))
+ const wave=(l,m,r)=>ramp(l,m)*(1-ramp(m,r))
+ const u=clamp((t-takeoff)/(touchdown-takeoff)),arc=4*u*(1-u)
+ const prep=wave(.02,.315,.485),launch=wave(.315,.48,.70)
+ const tuck=ramp(.54,.825)*(1-ramp(1.012,1.277))
+ const reach=wave(1.04,1.291,1.428),landing=wave(touchdown,1.445,1.765)
+ const settle=wave(1.49,1.716,2.025)
+ // Integrate a smooth angular speed profile. Rotation is fastest in the tuck.
+ const tau=2*Math.PI, phase=u-.46*Math.sin(tau*u)/tau
+ const angle=-(tau-.30)*phase-.16*ramp(.38,takeoff)-.14*ramp(touchdown,1.40)
+ const wide=ramp(0,.51)*(1-ramp(1.395,2.1))
+ return {u,arc,prep,launch,tuck,reach,landing,settle,angle,wide,
+  brace:prep+.91*landing,drive:wave(.32,.507,.705),spot:wave(.955,1.208,1.447),
+  active:ramp(0,.265)*(1-ramp(1.565,2.1)),t}
 }
-function flyRoot(){
- let {arc,prep,landing,tuck,angle}=flipState(ft),C=Math.cos(angle),S=Math.sin(angle),cy=.145
- let k=1-.205*prep-.14*landing-.075*tuck,wide=1+.065*prep+.045*landing
- return [wide,0,0,0,0,C*k,-S,cy*(1-C)*k+.263*arc+.001*prep,0,S*k,C,-cy*S*k-.032*arc]
+let flight=null,restoreSpin=false
+function flyRoot(f){
+ const C=Math.cos(f.angle),S=Math.sin(f.angle)
+ return [1,0,0,0,0,C,-S,0,0,S,C,0]
+}
+// Locate a mass proxy from the pelvis, torso and skull. Solve its trajectory
+// independently of the rotations so changes of pose do not shift the orbit.
+function placeFlight(f,mat){
+ const center=k=>world[1][k]*.32+world[3][k]*.4+world[5][k]*.28
+ const cy=center(7),cz=center(11)
+ const air=ease(f.u/.05)*ease((1-f.u)/.05)
+ const height=.145-.012*f.u+.235*f.arc
+ const back=-.008*f.u*(1-ease((f.t-1.48)/.56))
+ const dz=back+(.002-cz)*ease(f.u/.18)*ease((1-f.u)/.18)+(-.136*Math.sin(f.angle)+.002*(1-Math.cos(f.angle)))*(1-ease(f.u/.18)*ease((1-f.u)/.18))+.003*f.brace
+ let floor=Infinity
+ for(const i of [0,1,2,3,4,5,6,7,8,9,10,11,12,13]){
+  const {pos,J,W}=meshes[i]
+  for(let k=0,j=0;k<pos.length;k+=3,j+=4){
+   let y=0
+   for(let l=j;l<j+4;l++){
+    if(!W[l])continue
+    const m=mat[J[l]]
+    y+=W[l]*(m[4]*pos[k]+m[5]*pos[k+1]+m[6]*pos[k+2]+m[7])
+   }
+   if(y<floor)floor=y
+  }
+ }
+ const ground=.00045-floor
+ const dy=ground*ease(f.t/.075)*ease((duration-f.t)/.18)+Math.max(0,height-cy-ground)*air
+ for(const list of [world,mat])for(const m of list){m[7]+=dy;m[11]+=dz}
+ f.back=back
+}
+function flipJoint(n,f){
+ const {brace:b,launch:k,tuck:q,reach:r,landing:l,drive:d,spot:p,settle:s,arc,t}=f
+ let x=0,y=0,z=0
+ const sign=n.endsWith('.L')?1:-1
+ if(n==='Spine')x=18*b-7*k+15*q+4*r-3*s
+ if(n==='Chest')x=6*b-4*k+10*q+4*r
+ if(n==='Neck')x=-7*b-7*d+11*q-11*p+3*l
+ if(n==='Head')x=-4*b-8*d+11*q-18*p+7*l-3*s
+ if(n.startsWith('Shoulder')){x=15*b-36*d-14*q-18*r;z=sign*(5*b+6*r)}
+ if(n.startsWith('Elbow'))x=-55*b-15*d-84*q-7*r
+ if(n.startsWith('Wrist'))x=13*b+27*d+83*q+14*r
+ if(n.startsWith('FrontPaw'))x=6*b+14*d+28*q+9*r
+ if(n.startsWith('Thigh')){x=1*b+31*k-28*q+6*r;z=sign*(3*b-7*q)}
+ if(n.startsWith('Knee'))x=-4*b-27*k+62*q+4*r
+ if(n.startsWith('Hock'))x=3*b-4*k-22*q-8*r
+ if(n.startsWith('HindPaw'))x=3*k+10*q-3*r
+ if(n.startsWith('Ear.')){x=-9*arc;z=sign*(14*arc+6*b)}
+ if(n.startsWith('Tail')){
+  const i=Number(n.slice(4)),v=t-.026*i
+  const sweep=ease((v-.23)/.33)*(1-ease((v-1.15)/.54))
+  const flick=ease((v-1.23)/.20)*(1-ease((v-1.43)/.42))
+  if(i===0){z=16*sweep+8*flick;x=8*sweep;y=22*sweep}
+  if(i===1)y=13*sweep
+  if(i>=2&&i<=5){x=-6*sweep-4*flick; y=-5*q}
+  if(i>=5)z=-9*sweep-7*flick
+ }
+ const part=n.split('.')[0]
+ if(['Shoulder','Elbow','Wrist','FrontPaw'].includes(part)){
+  const lock=ease(t/.11)*(1-ease((t-.32)/.14))+ease((t-1.25)/.16)*(1-ease((t-1.70)/.25))
+  if(lock>0){
+   f.support??=supportLeg(f)
+   x+=(f.support[part]*180/Math.PI-x)*lock
+   z*=1-lock
+  }
+ }
+ return [x,y,z]
+}
+
+// In the stance phase solve the two foreleg segments in the sagittal plane.
+// Keep the wrist over its resting contact point as the chest folds forward.
+function supportLeg(f){
+ const m=world[3], pitch=Math.atan2(m[9],m[5])
+ const y=m[7]+.004*m[5]+.017*m[6],z=m[11]+.004*m[9]+.017*m[10]
+ const dy=y-.0344,dz=.0623-z
+ const A=Math.hypot(.053,.0221),B=Math.hypot(.0576,.0172)
+ const d=Math.min(A+B,Math.max(.016,Math.hypot(dy,dz)))
+ const bend=Math.acos(Math.max(-1,Math.min(1,(d*d-A*A-B*B)/(2*A*B))))
+ const dir=Math.atan2(dz,dy)-Math.atan2(B*Math.sin(bend),A+B*Math.cos(bend))
+ const upper=Math.atan2(.0221,.053)-dir,lower=Math.atan2(.0172,.0576)-dir-bend
+ return {Shoulder:upper-pitch,Elbow:lower-upper,Wrist:-lower,FrontPaw:0}
 }
 function flipUI(on){
  document.querySelectorAll('footer button,#callBtn,#auto,#motion,#seek,details button[onclick]').forEach(b=>b.disabled=on)
  flipButton.textContent=tr(on?'起飞！':'后空翻')
 }
 flipButton.onclick=()=>{
- if(ft<2.1)return
- toyMode(false);wake();endPet();toggle(false);pawAge=3;chin=0;callAge=4;drag=false;focus=0;aim=false
+ if(ft<duration)return
+ restoreSpin=spin;toyMode(false);wake();endPet();toggle(false);pawAge=3;chin=0;callAge=4;drag=false;focus=0;aim=false
  oldA=a;oldH=h;oldZ=z;ft=0;flipUI(true)
  tip.textContent=tr('看好了，只翻一次！')
 }
 function updateFlip(dt){
- if(ft>=2.1)return
- let was=ft;ft+=dt
+ if(ft>=duration)return
+ let was=ft;ft=Math.min(duration,ft+dt)
  let {wide,arc}=flipState(ft)
- a=oldA+Math.atan2(Math.sin(-1.19-oldA),Math.cos(-1.19-oldA))*wide
- h=oldH*(1-wide)+.074*wide;z=oldZ*(1-wide)+.512*wide
- pad.style.opacity=String(1-.74*arc)
- if(was<1.52&&ft>=1.52){talk('paw');tip.textContent=tr('稳稳落地！')}
- if(ft>=2.1){a=oldA;h=oldH;z=oldZ;flipUI(false);help()}
+ let target=Math.sin(oldA)>0?1.22:-1.22
+ a=oldA+Math.atan2(Math.sin(target-oldA),Math.cos(target-oldA))*wide
+ h=oldH*(1-wide)+.074*wide;z=oldZ*(1-wide)+.594*wide
+ pad.style.opacity=String(1-.69*arc)
+ if(was<touchdown&&ft>=touchdown){talk('paw');tip.textContent=tr('稳稳落地！')}
+ if(ft>=duration){a=oldA;h=oldH;z=oldZ;flipUI(false);toggle(restoreSpin);help()}
 }
 
 function animateBone(n){
@@ -341,16 +431,9 @@ function animateBone(n){
  if(n.startsWith('Wrist'))rx=(16+9*Math.sin(pawAge*15))*L
  }
  if(n==='Tail06'||n==='Tail07')ry=5*L*Math.sin(clock*8)
- if(ft<2.1){
- let {prep,tuck,landing,arc}=flipState(ft)
- if(n==='Head')rx+=14*prep+18*tuck-12*arc+11*landing
- if(n==='Neck')rx+=8*tuck+4*landing
- if(n==='Chest')rx+=6*prep+5*tuck
- if(n.startsWith('Shoulder'))rx-=24*tuck+9*arc+6*prep+5*landing
- if(n.startsWith('Elbow'))rx-=48*tuck
- if(n.startsWith('Wrist'))rx+=25*tuck
- if(n.startsWith('Ear.'))rz+=(n.endsWith('L')?-1:1)*15*arc
- if(n.startsWith('Tail0')&&Number(n.slice(-1))>=4)rz-=7*arc
+ if(flight){
+ const v=flipJoint(n,flight),blend=1-flight.active
+ return [rx*blend+v[0],ry*blend+v[1],rz*blend+v[2]]
  }
  return [rx,ry,rz]
 }
@@ -395,7 +478,7 @@ function releaseTouch(){
 function bindPet(button,action){
  button.style.touchAction='none'
  button.onpointerdown=e=>{
-  if(ft<2.1||e.isPrimary===false||e.button!==0)return
+  if(ft<duration||e.isPrimary===false||e.button!==0)return
   button.setPointerCapture(e.pointerId);action();stroking=true
  }
  button.onpointerup=button.onlostpointercapture=button.onpointercancel=releaseTouch
@@ -452,6 +535,7 @@ function paint(){
 help()
 
 function pose(t){
+ flight=ft<duration?flipState(ft):null
  express(t);
  let f=Math.min(159,Math.floor(t*20)),alpha=t*20-f
  let mat=bones.map((b,i)=>{
@@ -465,18 +549,25 @@ function pose(t){
  if(b.name==='Head'||b.name==='Neck'){
  let k=1-Math.max(sleepMix*.94,focus*.93);X*=k;Y*=k;Z*=k;W=Math.sqrt(Math.max(0,1-X*X-Y*Y-Z*Z))
  }
+ if(flight){
+ const k=1-flight.active
+ X*=k;Y*=k;Z*=k;W=Math.sqrt(Math.max(0,1-X*X-Y*Y-Z*Z))
+ }
  ;[X,Y,Z,W]=combine([X,Y,Z,W],animateBone(b.name))
  let M=[1-2*(Y*Y+Z*Z),2*(X*Y-Z*W),2*(X*Z+Y*W),b.translation[0],2*(X*Y+Z*W),1-2*(X*X+Z*Z),2*(Y*Z-X*W),b.translation[1],2*(X*Z-Y*W),2*(Y*Z+X*W),1-2*(X*X+Y*Y),b.translation[2]]
+ if(flight&&b.name==='Spine')M[7]-=.010*flight.brace
+ if(flight&&b.name==='Chest')M[7]-=.011*flight.brace
  let parent=world[parents[i]]
  if(parent)M=M.map((_,k)=>{let l=k%4,r=k-l;return parent[r]*M[l]+parent[r+1]*M[l+4]+parent[r+2]*M[l+8]+(l==3?parent[r+3]:0)})
- if(i===0&&ft<2.1)M=flyRoot();world[i]=M
+ if(i===0&&flight)M=flyRoot(flight);world[i]=M
  let A=M.slice(),c=i*16+12
  for(let r=0;r<12;r+=4)A[r+3]+=M[r]*inv[c]+M[r+1]*inv[c+1]+M[r+2]*inv[c+2]
  return A})
+ if(flight)placeFlight(flight,mat)
  for(let {pos,norm,J,W,P,N,po,no} of meshes){
  P.fill(0);N.fill(0)
  for(let i=0,k=0;i<pos.length;i+=3,k+=4){
- for(let l=k;l<k+2;l++){
+ for(let l=k;l<k+4;l++){
  let weight=W[l];if(!weight)continue
  let A=mat[J[l]]
  for(let r=0;r<3;r++){let d=r*4
@@ -500,7 +591,7 @@ seek.oninput=()=>{play(false);time=+seek.value;pose(time);draw()}
 pose(0)
 
 let lines=true;outline.onclick=()=>{lines=!lines;outline.textContent=lines?tr("关闭描边"):tr("开启描边");draw()};window.reset=reset;
-function draw(){let d=Math.min(devicePixelRatio,2),w=Math.round(c.clientWidth*d),v=Math.round(c.clientHeight*d);if(c.width!=w||c.height!=v){c.width=w;c.height=v}gl.viewport(0,0,w,v);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let r=Math.min(w*.53,v*(v<550?.323:.37))*z*(1-pull);overlay(w,v,r,d);pad.style.top=(50+87*r/v)+'%';pad.style.width=3.65*r/d+'px';gl.uniform2f(gl.getUniformLocation(p,'size'),r/w,r/v);gl.uniform4f(gl.getUniformLocation(p,'rot'),Math.cos(a),Math.sin(a),Math.cos(h),Math.sin(h));for(let edge of lines?[1,0]:[0]){
+function draw(){let d=Math.min(devicePixelRatio,2),w=Math.round(c.clientWidth*d),v=Math.round(c.clientHeight*d);if(c.width!=w||c.height!=v){c.width=w;c.height=v}gl.viewport(0,0,w,v);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);let r=Math.min(w*.53,v*(v<550?.323:.37))*z*(1-pull);overlay(w,v,r,d);pad.style.top=(50+87*r/v)+'%';pad.style.left=(50-(flight?500*flight.back*Math.sin(a)*r/w:0))+"%";pad.style.width=(3.65-(flight?.arc||0)*.95)*r/d+'px';gl.uniform2f(gl.getUniformLocation(p,'size'),r/w,r/v);gl.uniform4f(gl.getUniformLocation(p,'rot'),Math.cos(a),Math.sin(a),Math.cos(h),Math.sin(h));for(let edge of lines?[1,0]:[0]){
 if(edge){gl.enable(gl.CULL_FACE);gl.cullFace(gl.FRONT)}else gl.disable(gl.CULL_FACE);
 gl.uniform1f(gl.getUniformLocation(p,'edge'),edge);
 for(let m of j.meshes){
@@ -510,7 +601,7 @@ let f=m.primitives[0];[f.attributes.POSITION,f.attributes.NORMAL,f.attributes.CO
 lips();drawHand()}function toggle(b){spin=b;auto.textContent=b?tr("暂停"):tr("自动旋转")}
 function reset(b){if(game&&b!==0)toyMode(false);toggle(false);a=b;h=.125;z=1;draw()}
 auto.onclick=()=>{if(game)toyMode(false);toggle(!spin)};c.onpointerdown=e=>{
- if(ft<2.1||e.isPrimary===false)return
+ if(ft<duration||e.isPrimary===false)return
  toggle(false);x=e.clientX;y=e.clientY;c.setPointerCapture(e.pointerId)
  if(game){steer(e);return}
  let zone=pick(e)
@@ -521,14 +612,14 @@ auto.onclick=()=>{if(game)toyMode(false);toggle(!spin)};c.onpointerdown=e=>{
  stroking=!!zone;drag=!zone
 }
 c.onpointermove=e=>{
- if(ft<2.1||e.isPrimary===false)return
+ if(ft<duration||e.isPrimary===false)return
  if(game){steer(e);return}if(stroking){return}
  if(drag){a-=(e.clientX-x)*.011;h=Math.max(-1,Math.min(1.4,h+(e.clientY-y)*.009));x=e.clientX;y=e.clientY;draw();aim=false}
  else {pointer(e);c.style.cursor=pick(e)?'pointer':'grab'}
 }
 c.onpointerup=c.onpointercancel=c.onlostpointercapture=()=>{drag=false;releaseTouch();aim=false}
 c.onpointerleave=()=>aim=false
-c.onwheel=e=>{if(ft<2.1)return;z=Math.max(.6,Math.min(2.6,z*Math.exp(-e.deltaY*.001)));draw()}
+c.onwheel=e=>{if(ft<duration)return;z=Math.max(.6,Math.min(2.6,z*Math.exp(-e.deltaY*.001)));draw()}
 function switchBreed(index){
  if(!Number.isInteger(index)||index<0||index>=breedFiles.length)index=0
  breedSelect.value=String(index)
@@ -555,11 +646,11 @@ function tick(now){
  let dt=Math.min(.09,(now-last)/1000)
  if(dt>=.016){
  last=now
- let flipping=ft<2.1;updateFlip(dt);let active=elapsed<=2.4;handTime+=dt;pull=active&&ft>=2.1?.095*ease(elapsed/.31)*ease((2.4-elapsed)/.39):0
+ let flipping=ft<duration;updateFlip(dt);let active=elapsed<=2.4;handTime+=dt;pull=active&&ft>=duration?.095*ease(elapsed/.31)*ease((2.4-elapsed)/.39):0
  if(active)elapsed=stroking?Math.min(1.25,elapsed+dt):elapsed+dt
  advance(Math.min(.045,dt))
  if(playing){time=(time+dt)%8;seek.value=time}
- if(spin&&!game)a+=.52*dt
+ if(spin&&!game&&!flipping)a+=.52*dt
  let enabled=aim&&(followOn||game)&&!sleeping&&!spin&&elapsed>2.1,ex=(enabled?tx:0)-lookX,ey=(enabled?ty:0)-lookY
  lookX+=ex*(1-Math.exp(-dt*10));lookY+=ey*(1-Math.exp(-dt*10))
  paint();if(flipping||callAge<1.72||openMouth>.001||sleeping||sleepMix>.001||game||focus>.001||pawAge<1.2||chin>.001||playing||spin||active||Math.abs(ex)+Math.abs(ey)>.0001){
