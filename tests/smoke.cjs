@@ -1,6 +1,6 @@
 process.chdir(require('path').resolve(__dirname,'..','dist'))
 require('fs').mkdirSync('CatWork',{recursive:true})
-const fs=require('fs'),s=fs.readFileSync('SoraSnack.html','utf8').split('<script>')[1].split('</script>')[0]
+const fs=require('fs'),s=fs.readFileSync('SoraBites.html','utf8').split('<script>')[1].split('</script>')[0]
 new Function(s)
 const NodeFilter={SHOW_TEXT:4},state={},localStorage={getItem:n=>state[n],setItem:(n,v)=>state[n]=v}
 let heart={style:{}},rub={style:{},setPointerCapture(){}},follow={}
@@ -14,7 +14,7 @@ class AC{
  suspend(){this.state='suspended';return Promise.resolve()}
  resume(){this.state='running';return Promise.resolve()}
 }
-let dom={},document={addEventListener:(e,f)=>{let prev=events[e];events[e]=()=>{prev?.();f()}},getElementById:id=>dom[id]??=( {style:{},setPointerCapture(){},value:'58',setAttribute(){},classList:{toggle(){}},getContext:()=>stub})};let c={getContext:()=>stub,clientWidth:800,clientHeight:600},skel={getContext:()=>({})},pad={style:{}},devicePixelRatio=1,save={},outline={},motion={},auto={},skeleton={},seek={},window={AudioContext:AC},requestAnimationFrame=()=>{}
+let dom={},document={addEventListener:(e,f)=>{let prev=events[e];events[e]=()=>{prev?.();f()}},getElementById:id=>dom[id]??=( {style:{},setPointerCapture(){},value:'58',setAttribute(){},classList:{toggle(){}},getContext:()=>stub})};let c={style:{},getContext:()=>stub,clientWidth:800,clientHeight:600},skel={getContext:()=>({})},pad={style:{}},devicePixelRatio=1,save={},outline={},motion={},auto={},skeleton={},seek={},window={AudioContext:AC},requestAnimationFrame=()=>{}
 Object.assign(document,{documentElement:{},body:{},createTreeWalker:()=>({nextNode:()=>false}),querySelectorAll:()=>[]})
 eval(s.replace('pose(0)\nlet lines', 'pose(0)\nlet lines').replace('onresize=draw;',`
 
@@ -82,11 +82,19 @@ ac.currentTime+=3;callBtn.onclick();for(let id of Object.keys(bank)){if(!isFinit
 musicBtn.onclick();check(goal===0,'music off');musicBtn.onclick();check(goal>0,'music on')
 for(let breed=0;breed<3;breed++){
  switchBreed(breed);reset(1.57);let countBefore=nodes.length
- $('feed').onclick();$('feed').onclick();flipButton.onclick()
- check(feeding&&nodes.length===countBefore+3&&ft>=duration,'three bites')
- run(27);check(openMouth>.25&&lean>.9&&spoon.ready,'eating')
- check(spoon.out.every(Number.isFinite),'spoon')
- run(104);check(!feeding&&a===1.57&&!$('feed').disabled,'restored')
+ $('feed').onclick();run(55)
+ check(feeding&&nodes.length===countBefore&&tray.total===0,'wait for player')
+ function offer(){const [x,y]=mouthPoint();c.onpointermove({clientX:x,clientY:y})}
+ offer();run(16)
+ check(tray.total===1&&nodes.length===countBefore+1&&spoon.ready,'first bite')
+ c.onpointermove({clientX:80,clientY:200});run(63)
+ check(tray.total===1&&spoon.out.every(Number.isFinite),'stop when away')
+ offer();run(63)
+ check(tray.total===3&&nodes.length===countBefore+3,'finish one serving')
+ run(76);check(tray.n===0&&tray.total===3,'refill')
+ $('feed').onclick()
+ check(!feeding&&a===1.57&&!$('feed').disabled,'restored')
+ $('feed').onclick();$('toy').onclick();check(!feeding&&game,'switch toy');$('toy').onclick()
 }
 console.log('snack tests passed')
 switchBreed(0);reset(-.43);rub.onclick();run(20);snap(0);scratchBtn.onclick();run(23);snap(1)

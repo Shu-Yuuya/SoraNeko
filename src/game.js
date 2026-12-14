@@ -1,5 +1,5 @@
 
-const jp={"投喂":"おやつ","三文鱼来啦！":"サーモンだよ！","吃光啦，喵～":"ごちそうさま、にゃ～","♫ 音乐":"♫ 音楽","♫ 音乐关":"♫ 音楽オフ","音乐音量":"音楽の音量","猫咪品种":"猫種","伯曼猫":"バーマン","英短蓝猫":"ブリショー","橘白美短":"茶白アメショ","后空翻":"バク宙","起飞！":"ジャンプ！","看好了，只翻一次！":"見ててね、一回だけだよ！","稳稳落地！":"着地成功！","叫小空": "ソラを呼ぶ", "静音": "ミュート", "小空的音量": "ソラの音量", "摸摸头": "頭をなでる", "挠下巴": "あごをなでる", "击掌": "ハイタッチ", "逗猫棒": "猫じゃらし", "打个盹": "お昼寝", "设置与来源": "設定・クレジット", "动画进度": "アニメーションの再生位置", "关闭跟随": "視線追従をオフ", "暂停动作": "一時停止", "显示骨架": "ボーンを表示", "正面": "正面", "侧面": "横から", "复位": "視点を戻す", "关闭描边": "輪郭線をオフ", "自动旋转": "自動回転", "导出基础 GLB": "基本モデルを保存（GLB）", "实录来源 · Wikimedia Commons": "録音素材 · Wikimedia Commons", "摸头采用 Dan Crosby 的短叫，挠下巴采用 Tobias Puderer 的长叫。猫叫经剪辑、滤波、重采样及音量调整，录音改编沿用": "頭をなでたときの短い鳴き声は Dan Crosby、あごをかいたときの長い鳴き声は Tobias Puderer による録音です。鳴き声は切り出し、フィルター処理、リサンプリング、音量調整を行いました。加工後の音源にも同じライセンスを適用しています。", "· Mysid，公有领域。仅在打盹时播放，经过滤波与交叉淡化处理。": "· Mysid（パブリックドメイン）。フィルター処理とクロスフェードを施し、お昼寝のときだけ再生します。", "Sora · 静态预览": "Sora · 静止画プレビュー", "开启跟随": "視線追従をオン", "开启声音": "ミュート解除", "音频不可用": "音声を再生できません", "小空听到你啦": "ソラが気づいたよ", "轻点小空，叫醒它": "ソラをタップして起こそう", "摸头、挠下巴或碰前爪 · 拖动空白处旋转": "頭・あご・前足にタッチ · 背景をドラッグして回転", "收起逗猫棒": "猫じゃらしをしまう", "啪！和小空击掌了": "ソラとハイタッチ！", "小空抬起了下巴…": "ソラがあごを上げたよ", "叫醒小空": "ソラを起こす", "播放动作": "再生", "隐藏骨架": "ボーンを隠す", "开启描边": "輪郭線をオン", "暂停": "回転を止める", "小空陪伴 · Sora": "ソラといっしょ · Sora", "小空": "ソラ"},rev=new Map(Object.entries(jp).map(([a,b])=>[b,a]))
+const jp={"收起勺子":"スプーンをしまう","投喂":"おやつ","三文鱼来啦！":"サーモンだよ！","吃光啦，喵～":"ごちそうさま、にゃ～","♫ 音乐":"♫ 音楽","♫ 音乐关":"♫ 音楽オフ","音乐音量":"音楽の音量","猫咪品种":"猫種","伯曼猫":"バーマン","英短蓝猫":"ブリショー","橘白美短":"茶白アメショ","后空翻":"バク宙","起飞！":"ジャンプ！","看好了，只翻一次！":"見ててね、一回だけだよ！","稳稳落地！":"着地成功！","叫小空": "ソラを呼ぶ", "静音": "ミュート", "小空的音量": "ソラの音量", "摸摸头": "頭をなでる", "挠下巴": "あごをなでる", "击掌": "ハイタッチ", "逗猫棒": "猫じゃらし", "打个盹": "お昼寝", "设置与来源": "設定・クレジット", "动画进度": "アニメーションの再生位置", "关闭跟随": "視線追従をオフ", "暂停动作": "一時停止", "显示骨架": "ボーンを表示", "正面": "正面", "侧面": "横から", "复位": "視点を戻す", "关闭描边": "輪郭線をオフ", "自动旋转": "自動回転", "导出基础 GLB": "基本モデルを保存（GLB）", "实录来源 · Wikimedia Commons": "録音素材 · Wikimedia Commons", "摸头采用 Dan Crosby 的短叫，挠下巴采用 Tobias Puderer 的长叫。猫叫经剪辑、滤波、重采样及音量调整，录音改编沿用": "頭をなでたときの短い鳴き声は Dan Crosby、あごをかいたときの長い鳴き声は Tobias Puderer による録音です。鳴き声は切り出し、フィルター処理、リサンプリング、音量調整を行いました。加工後の音源にも同じライセンスを適用しています。", "· Mysid，公有领域。仅在打盹时播放，经过滤波与交叉淡化处理。": "· Mysid（パブリックドメイン）。フィルター処理とクロスフェードを施し、お昼寝のときだけ再生します。", "Sora · 静态预览": "Sora · 静止画プレビュー", "开启跟随": "視線追従をオン", "开启声音": "ミュート解除", "音频不可用": "音声を再生できません", "小空听到你啦": "ソラが気づいたよ", "轻点小空，叫醒它": "ソラをタップして起こそう", "摸头、挠下巴或碰前爪 · 拖动空白处旋转": "頭・あご・前足にタッチ · 背景をドラッグして回転", "收起逗猫棒": "猫じゃらしをしまう", "啪！和小空击掌了": "ソラとハイタッチ！", "小空抬起了下巴…": "ソラがあごを上げたよ", "叫醒小空": "ソラを起こす", "播放动作": "再生", "隐藏骨架": "ボーンを隠す", "开启描边": "輪郭線をオン", "暂停": "回転を止める", "小空陪伴 · Sora": "ソラといっしょ · Sora", "小空": "ソラ"},rev=new Map(Object.entries(jp).map(([a,b])=>[b,a]))
 let lang=(navigator.language||'').startsWith('ja')?'ja':'zh'
 try{let n=localStorage.getItem('sora-lang');if(n==='ja'||n==='zh')lang=n}catch{}
 function tr(key){return lang==='ja'?(jp[key]||key):key}
@@ -83,7 +83,7 @@ function pointer(e){
 }
 
 const $=id=>document.getElementById(id), tip=$('tip'),fx=$('fx'),ctx=fx.getContext('2d')
-const bank={music:"{{asset:audio/window-seat.wav}}",lick0:"{{asset:audio/lick0.wav}}",lick1:"{{asset:audio/lick1.wav}}",lick2:"{{asset:audio/lick2.wav}}","hello": "{{asset:audio/hello.wav}}", "wake": "{{asset:audio/wake.wav}}", "paw": "{{asset:audio/paw.wav}}", "play": "{{asset:audio/play.wav}}", "hello2": "{{asset:audio/hello2.wav}}", "caught": "{{asset:audio/caught.wav}}", "purr": "{{asset:audio/purr.wav}}", "head": "{{asset:audio/head.wav}}", "chin": "{{asset:audio/chin.wav}}"}
+const bank={lick3:"{{asset:audio/lick3.wav}}",lick4:"{{asset:audio/lick4.wav}}",lick5:"{{asset:audio/lick5.wav}}",music:"{{asset:audio/window-seat.wav}}",lick0:"{{asset:audio/lick0.wav}}",lick1:"{{asset:audio/lick1.wav}}",lick2:"{{asset:audio/lick2.wav}}","hello": "{{asset:audio/hello.wav}}", "wake": "{{asset:audio/wake.wav}}", "paw": "{{asset:audio/paw.wav}}", "play": "{{asset:audio/play.wav}}", "hello2": "{{asset:audio/hello2.wav}}", "caught": "{{asset:audio/caught.wav}}", "purr": "{{asset:audio/purr.wav}}", "head": "{{asset:audio/head.wav}}", "chin": "{{asset:audio/chin.wav}}"}
 const levels={"hello": [0.123, 0.192, 0.212, 0.205, 0.224, 0.261, 0.145, 0.267, 0.593, 0.84, 0.997, 1.0, 0.954, 1.0, 0.968, 0.859, 0.82, 0.776, 0.763, 0.756, 0.744, 0.767, 0.89, 1.0, 0.894, 0.67, 0.526, 0.482, 0.474, 0.446, 0.392, 0.313, 0.259, 0.224, 0.122, 0.048, 0.006], "wake": [0.069, 0.102, 0.141, 0.222, 0.284, 0.881, 1.0, 1.0, 1.0, 0.988, 0.942, 0.958, 0.982, 1.0, 0.982, 0.977, 0.983, 0.936, 0.873, 0.812, 0.779, 0.783, 0.801, 0.834, 0.852, 0.864, 0.785, 0.665, 0.625, 0.581, 0.57, 0.541, 0.504, 0.457, 0.418, 0.406, 0.359, 0.26, 0.2, 0.089, 0.07, 0.052, 0.024, 0.004], "paw": [0.149, 0.266, 0.317, 0.393, 0.364, 0.356, 0.286, 0.592, 0.494, 0.73, 0.958, 1.0, 1.0, 1.0, 0.992, 0.884, 0.828, 0.677, 0.619, 0.605, 0.582, 0.409, 0.337, 0.299, 0.254, 0.175, 0.089, 0.025, 0.003], "play": [0.111, 0.159, 0.16, 0.165, 0.161, 0.175, 0.2, 0.398, 0.44, 0.441, 0.542, 0.692, 0.853, 0.983, 1.0, 1.0, 0.977, 1.0, 0.998, 0.859, 0.713, 0.738, 0.752, 0.76, 0.801, 0.82, 0.699, 0.507, 0.406, 0.282, 0.221, 0.21, 0.28, 0.117, 0.049, 0.025, 0.007], "hello2": [0.132, 0.186, 0.193, 0.215, 0.252, 0.256, 0.221, 0.697, 0.791, 0.851, 0.888, 0.901, 0.937, 1.0, 1.0, 0.976, 1.0, 0.869, 0.757, 0.752, 0.756, 0.737, 0.605, 0.479, 0.434, 0.323, 0.189, 0.168, 0.14, 0.175, 0.097, 0.018], "caught": [0.101, 0.264, 0.16, 0.27, 0.541, 0.802, 0.925, 0.968, 0.944, 0.941, 0.883, 0.852, 0.874, 0.859, 0.901, 1.0, 1.0, 1.0, 0.866, 0.613, 0.365, 0.269, 0.217, 0.236, 0.206, 0.163, 0.074, 0.0], "head": [0.101, 0.264, 0.16, 0.27, 0.541, 0.802, 0.925, 0.968, 0.944, 0.941, 0.883, 0.852, 0.874, 0.859, 0.901, 1.0, 1.0, 1.0, 0.866, 0.613, 0.365, 0.269, 0.217, 0.236, 0.206, 0.163, 0.074, 0.0], "chin": [0.069, 0.102, 0.141, 0.222, 0.284, 0.881, 1.0, 1.0, 1.0, 0.988, 0.942, 0.958, 0.982, 1.0, 0.982, 0.977, 0.983, 0.936, 0.873, 0.812, 0.779, 0.783, 0.801, 0.834, 0.852, 0.864, 0.785, 0.665, 0.625, 0.581, 0.57, 0.541, 0.504, 0.457, 0.418, 0.406, 0.359, 0.26, 0.2, 0.089, 0.07, 0.052, 0.024, 0.004]}
 const muteBtn=$('muteBtn'),volume=$('volume'),callBtn=$('callBtn')
 let ac,master,muted=false,cache={},bed=null,bedName='',voice=null,seq=0,callAge=4,openMouth=0
@@ -103,7 +103,7 @@ function musicUI(){
 }
 function mixMusic(){
  if(!ac)return
- const quiet=feeding||calls.some(c=>c.start+c.duration>ac.currentTime)
+ const quiet=(feeding&&(tray.age<.72||tray.dwell>0))||calls.some(c=>c.start+c.duration>ac.currentTime)
  const target=musicOn&&!muted&&!document.hidden?musicVol.value*.0048*(quiet?.32:1):0
  if(target&&!music){
   music=ac.createGain();music.gain.value=0;music.connect(ac.destination)
@@ -352,19 +352,125 @@ const spoon=snackMesh([[0,-.046,0,.32,.087,.267,glaze],[0,-.014,0,.29,.069,.24,m
  [.76,-.042,0,.565,.043,.076,glaze],[1.23,-.042,0,.16,.054,.11,glaze],
  [1.22,.012,0,.042,.008,.047,milk],...[0,1,-1].map(i=>[1.29-.02*Math.abs(i),.009,.046*i,.019,.009,.017,milk])])
 const morsel=()=>snackMesh([[0,0,0,.096,.08,.09,[1,.211,.086]],[-.02,.02,0,.021,.064,.088,[1,.66,.37]]])
-const bites=[.8,1.35,1.94],food=bites.map(morsel)
-let dishStart,mealView,mealSpin
+const food=Array.from({length:3},morsel)
+const feedBtn=$('feed')
+let tray,mealView,mealSpin,clipIndex=0
+function mouthPoint(){return project(5,.02,.035,.84)}
+function parkSpoon(){
+ const [x,y,r]=mouthPoint()
+ tray.x=tray.gx=Math.min(c.clientWidth-.4*r,x+1.16*r)
+ tray.y=tray.gy=y+.61*r
+ tray.input=false;tray.dwell=0
+}
+function steerFood(e){
+ const [x,y,r]=mouthPoint()
+ tray.gx=e.clientX;tray.gy=e.clientY-(e.pointerType==='touch'?Math.min(44,.39*r):0)
+ tray.input=true
+}
+function mealLabel(){
+ const ja=lang==='ja'
+ let message=tray.n===3?(ja?'ごちそうさま！':'吃光啦，喵～'):
+  tray.age<.65?(ja?'もぐもぐ…':'吧唧吧唧…'):
+  tray.dwell>0?(ja?'そのまま…':'停一下，闻闻看…'):
+  (ja?'スプーンを口元へ':'移动勺子到嘴边')
+ const value=message+'  ·  '+(ja?'食べた数 ':'已吃 ')+tray.total+(ja?' 口':' 口')
+ if(tip.textContent!==value)tip.textContent=value
+}
+function mealUI(on){
+ document.querySelectorAll('#auto,#motion,#seek,details button[onclick]').forEach(b=>b.disabled=on)
+ feedBtn.textContent=tr(on?'收起勺子':'投喂')
+ feedBtn.classList.toggle('on',on);feedBtn.setAttribute('aria-pressed',String(on))
+ c.style.cursor=on?'crosshair':'grab'
+}
+function finishMeal(){
+ if(!feeding)return
+ feeding=false;aim=false;focus=tx=ty=openMouth=bob=lean=bliss=0
+ if(tray.track&&ac)fadeOut(tray.track,.09)
+ ;[a,h,z]=mealView;toggle(mealSpin);mealUI(false);help();pose(time);draw()
+}
+feedBtn.onclick=()=>{
+ if(feeding){finishMeal();return}
+ if(ft<duration)return
+ unlock();mealSpin=spin;mealView=[a,h,z];toyMode(false);endPet();toggle(false)
+ clearCalls(.08);pawAge=3;chin=0;callAge=4;drag=aim=false;focus=openMouth=0
+ a=0;h=.11;z=1.05;pose(time)
+ tray={n:0,total:0,age:5,track:null,dock:0,near:0}
+ feeding=true;mealTime=0;parkSpoon();mealUI(true);mealLabel();draw()
+}
+document.addEventListener('keydown',e=>{if(e?.key==='Escape')finishMeal()})
+function bite(){
+ tray.n++;tray.total++;tray.age=0;tray.dwell=0
+ if(ac&&ac.state==='running'){
+  tray.track=sound('lick'+clipIndex)
+  clipIndex=(clipIndex+1)%6
+ }
+}
+function updateMeal(dt){
+ if(!feeding||document.hidden)return
+ mealTime+=dt
+ tray.age+=dt
+ if(tray.track&&ac?.state==='running')tray.age=Math.max(0,ac.currentTime-tray.track.start)
+ const t=tray.age
+ if(tray.n===3&&t>1.64){
+  tray.n=0;tray.track=null;parkSpoon();mealTime=0
+ }
+ const [x,y,r]=mouthPoint(),k=1-Math.exp(-dt*19)
+ tray.x+=(tray.gx-tray.x)*k;tray.y+=(tray.gy-tray.y)*k
+ const dist=Math.hypot(tray.x-x,tray.y-y)/r
+ const goalDist=Math.hypot(tray.gx-x,tray.gy-y)/r
+ const close=tray.input&&tray.n<3&&dist<.46&&goalDist<.49
+ tray.near+=(ease((1.03-dist)/.71)-tray.near)*k
+ const lock=close||t<.22
+ tray.dock+=((lock?1:0)-tray.dock)*k
+ pointer({clientX:tray.x,clientY:tray.y})
+ tx*=1-.87*tray.near;ty*=1-.83*tray.near
+ focus+=(.78-focus)*k
+ if(close&&t>.72&&sleepMix<.17&&mealTime>.3){
+  tray.dwell+=dt
+  if(tray.dwell>=.19)bite()
+ }else tray.dwell=0
+ const u=tray.age
+ lean=.52*tray.near+.38*tray.dock
+ bliss=tray.n===3?ease((u-.42)/.3)*ease((1.51-u)/.45):0
+ bob=ease((u+.07)/.2)*ease((.38-u)/.26)+.42*ease((u-.32)/.13)*ease((.68-u)/.23)
+ openMouth=.83*Math.max(ease(tray.dwell/.19),ease((.165-u)/.12))+.32*ease((u-.28)/.115)*ease((.535-u)/.14)
+ mealLabel()
+}
+function mealFeedback(){
+ const [x,y,r]=mouthPoint(),u=tray.age
+ ctx.save()
+ if(tray.input&&tray.n<3&&u>.72&&tray.near>.08){
+  ctx.globalAlpha=.68*tray.near;ctx.beginPath();ctx.arc(x,y,r*.38,0,Math.PI*2)
+  ctx.strokeStyle='#fff7e4';ctx.lineWidth=2;ctx.stroke()
+  ctx.beginPath();ctx.arc(x,y,r*.38,-1.57,-1.57+6.28*tray.dwell/.19)
+  ctx.strokeStyle='#ff985c';ctx.lineWidth=4;ctx.stroke()
+ }
+ if(u<.86){
+  ctx.globalAlpha=ease(u/.13)*ease((.86-u)/.35);ctx.fillStyle='#ec6679'
+  ctx.font='bold '+Math.max(18,r*.26)+'px Georgia'
+  ctx.fillText('♥',x+r*(.67+.14*u),y-r*(.35+.82*u))
+ }
+ ctx.restore()
+}
 function drawSnack(){
- const H=world[5],enter=ease(mealTime/.65)*ease((2.81-mealTime)/.65)
+ const [x,y,r]=mouthPoint(),H=world[5],u=tray.age
+ const enter=ease(mealTime/.24)*(tray.n===3?ease((1.58-u)/.49):1)
  if(enter<=0)return
- const pos=[0,4,8].map(i=>H[i+3]+H[i+1]*.004+H[i+2]*.084)
- pos[0]+=.128*(1-enter);pos[1]-=.019+.105*(1-enter)-bob*.006;pos[2]+=.019+.04*(1-enter)
+ // Invert the orthographic camera on a plane just in front of the muzzle.
+ const pos=[0,4,8].map(i=>H[i+3]+H[i]*.002+H[i+1]*.0035+H[i+2]*.084)
+ const free=1-tray.dock
+ const depth=.023+.028*free
+ pos[0]+=.1*(tray.x-x)/r*free
+ pos[1]+=(.1*(y-tray.y)/r*free+depth*Math.sin(h))/Math.cos(h)-.016+ .005*bob
+ pos[2]+=depth
+ const sign=1-2*ease((tray.x/c.clientWidth-.71)/.15)
+ const yaw=(1-sign)*1.57+sign*.55
  function place(obj,x,y,z,size){
   const {out,base}=obj
   for(let k=0;k<out.length;k+=9){
    for(let j=k;j<=k+3;j+=3){
     const X=base[j],Y=base[j+1],Z=base[j+2],U=.966*X+.259*Y
-    out[j]=.8*U-.6*Z;out[j+1]=-.259*X+.966*Y;out[j+2]=.6*U+.8*Z
+    out[j]=Math.cos(yaw)*U-Math.sin(yaw)*Z;out[j+1]=-.259*X+.966*Y;out[j+2]=Math.sin(yaw)*U+Math.cos(yaw)*Z
    }
    out[k]=pos[0]+.1*enter*(x+out[k]*size)
    out[k+1]=pos[1]+.1*enter*(y+out[k+1]*size)
@@ -373,41 +479,14 @@ function drawSnack(){
   drawProp(obj)
  }
  place(spoon,0,0,0,1)
- bites.forEach((b,i)=>{
-  const lift=ease((mealTime-b+.19)/.21),left=1-ease((mealTime-b+.07)/.12)
-  if(left>0)place(food[i],[0,-.106,.105][i]*(1-lift),[.127,.122,.085][i]+.04*lift,(i?.078:-.086)*(1-lift)-.176*lift,left)
+
+ food.forEach((obj,i)=>{
+  const active=i===tray.n-1
+  const lift=active?ease(u/.14):i===tray.n?ease(tray.dwell/.19)*.35:0
+  const left=active?ease((.17-u)/.12):Number(i>=tray.n)
+  if(left>0)place(obj,[0,-.106,.105][i]*(1-lift),[.127,.122,.085][i]+.04*lift,(i?.078:-.086)*(1-lift)-.19*lift,left)
  })
 }
-function mealUI(on){
- document.querySelectorAll('footer button,#callBtn,#auto,#motion,#seek,details button[onclick]').forEach(b=>b.disabled=on)
- $('feed').disabled=on
-}
-$('feed').onclick=()=>{
- if(feeding||ft<duration)return
- unlock();mealSpin=spin;mealView=[a,h,z];toyMode(false);wake();endPet();toggle(false)
- clearCalls(.08);pawAge=3;chin=0;callAge=4;drag=aim=false;focus=openMouth=0
- feeding=true;mealTime=0;mealUI(true);tip.textContent=tr('三文鱼来啦！')
- dishStart=ac?.currentTime
- if(ac){mixMusic();bites.forEach((b,i)=>sound('lick'+i,false,b-.09).gain.gain.value=1.35)}
-}
-function updateMeal(dt){
- if(!feeding||document.hidden)return
- mealTime=ac&&ac.state==='running'?Math.max(mealTime,ac.currentTime-dishStart):mealTime+dt
- const t=mealTime,view=ease(t/.59)*ease((3.12-t)/.61),[A,H,Z]=mealView
- a=A+Math.atan2(Math.sin(-.43-A),Math.cos(-.43-A))*view
- h=H+(.14-H)*view;z=Z+(1.06-Z)*view
- lean=ease((t-.18)/.48)*ease((2.45-t)/.41)
- bliss=ease((t-2.09)/.31)*ease((3.02-t)/.46)
- bob=openMouth=0
- for(const b of bites){
-  const d=t-b
-  bob+=ease((d+.18)/.19)*ease((.23-d)/.22)
-  openMouth+=.84*ease((d+.19)/.12)*ease((.04-d)/.11)+.24*ease((d-.04)/.07)*ease((.21-d)/.10)
- }
- if(t>2.16)tip.textContent=tr('吃光啦，喵～')
- if(t>=3.12){feeding=false;mealUI(false);toggle(mealSpin);help()}
-}
-
 const takeoff=.48, touchdown=1.32, duration=2.1
 function flipState(t){
  const ramp=(l,r)=>ease((t-l)/(r-l))
@@ -513,6 +592,7 @@ function flipUI(on){
  flipButton.textContent=tr(on?'起飞！':'后空翻')
 }
 flipButton.onclick=()=>{
+ finishMeal()
  if(feeding||ft<duration)return
  restoreSpin=spin;toyMode(false);wake();endPet();toggle(false);pawAge=3;chin=0;callAge=4;drag=false;focus=0;aim=false
  oldA=a;oldH=h;oldZ=z;ft=0;flipUI(true)
@@ -569,6 +649,7 @@ function help(){tip.textContent=game?scoreText(count):sleeping?tr("轻点小空�
 function wake(){if(sleeping){sleeping=false;syncTouch();talk('wake',.075)}$('nap').textContent=tr("打个盹");help()}
 function endPet(){aim=false;elapsed=3;syncTouch();heart.hidden=true;stroking=false;under=false}
 function toyMode(on){
+ finishMeal()
  game=on;toggle(false);wake();endPet();aim=false;stars=[];grabbed=false
  $('toy').textContent=on?tr("收起逗猫棒"):tr("逗猫棒");$('toy').classList.toggle('on',on)
  if(on){
@@ -597,7 +678,7 @@ function releaseTouch(){
 function bindPet(button,action){
  button.style.touchAction='none'
  button.onpointerdown=e=>{
-  if(feeding||ft<duration||e.isPrimary===false||e.button!==0)return
+  if(ft<duration||e.isPrimary===false||e.button!==0)return
   button.setPointerCapture(e.pointerId);action();stroking=true
  }
  button.onpointerup=button.onlostpointercapture=button.onpointercancel=releaseTouch
@@ -614,7 +695,7 @@ function advance(dt){
  sleepMix+=Math.min(1,dt*5)*(Number(sleeping)-sleepMix)
  chin+=Math.min(1,dt*8)*(Number(under&&elapsed<1.86)-chin)
  if(under&&elapsed>=2.4){under=false;help()}
- focus+=Math.min(1,dt*6)*(Number(game)-focus)
+ if(!feeding)focus+=Math.min(1,dt*6)*(Number(game)-focus)
  if(!game)return
  let [cx,cy,r]=headPoint()
  for(let axis of ['x','y']){
@@ -641,6 +722,7 @@ function paint(){
  for(let i=0;i<3;i++){let u=(clock*.52+i/3)%1;ctx.font='italic bold '+(15+14*u)+'px Georgia';ctx.globalAlpha=sleepMix*Math.sin(u*Math.PI);ctx.fillText('z',cx+r*(.65+.28*u),cy-r*(.52+.62*u))}
  ctx.globalAlpha=1
  }
+ if(feeding){mealFeedback();return}
  if(!game)return
  let {x,y}=ball,B=Math.max(13,r*.145)
  ctx.beginPath();ctx.moveTo(w*.86,-4);ctx.quadraticCurveTo(target.x,y*.65,x,y);ctx.strokeStyle='#70544a';ctx.lineWidth=1.8;ctx.stroke()
@@ -720,7 +802,8 @@ let f=m.primitives[0];[f.attributes.POSITION,f.attributes.NORMAL,f.attributes.CO
 lips();drawHand()}function toggle(b){spin=b;auto.textContent=b?tr("暂停"):tr("自动旋转")}
 function reset(b){if(game&&b!==0)toyMode(false);toggle(false);a=b;h=.125;z=1;draw()}
 auto.onclick=()=>{if(game)toyMode(false);toggle(!spin)};c.onpointerdown=e=>{
- if(feeding||ft<duration||e.isPrimary===false)return
+ if(ft<duration||e.isPrimary===false)return
+ if(feeding){c.setPointerCapture(e.pointerId);steerFood(e);return}
  toggle(false);x=e.clientX;y=e.clientY;c.setPointerCapture(e.pointerId)
  if(game){steer(e);return}
  let zone=pick(e)
@@ -731,13 +814,20 @@ auto.onclick=()=>{if(game)toyMode(false);toggle(!spin)};c.onpointerdown=e=>{
  stroking=!!zone;drag=!zone
 }
 c.onpointermove=e=>{
- if(feeding||ft<duration||e.isPrimary===false)return
+ if(ft<duration||e.isPrimary===false)return
+ if(feeding){steerFood(e);return}
  if(game){steer(e);return}if(stroking){return}
  if(drag){a-=(e.clientX-x)*.011;h=Math.max(-1,Math.min(1.4,h+(e.clientY-y)*.009));x=e.clientX;y=e.clientY;draw();aim=false}
  else {pointer(e);c.style.cursor=pick(e)?'pointer':'grab'}
 }
 c.onpointerup=c.onpointercancel=c.onlostpointercapture=()=>{drag=false;releaseTouch();aim=false}
-c.onpointerleave=()=>aim=false
+function withdraw(e){
+ aim=false
+ if(feeding&&(!e||e.pointerType!=='touch'||e.type==='pointercancel'))parkSpoon()
+}
+c.onpointerleave=withdraw
+c.onpointercancel=()=>{if(feeding)parkSpoon();drag=false;releaseTouch();aim=false}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&feeding)parkSpoon()})
 c.onwheel=e=>{if(feeding||ft<duration)return;z=Math.max(.6,Math.min(2.6,z*Math.exp(-e.deltaY*.001)));draw()}
 function switchBreed(index){
  if(!Number.isInteger(index)||index<0||index>=breedFiles.length)index=0
@@ -760,7 +850,7 @@ breedSelect.onchange=()=>switchBreed(Number(breedSelect.value))
 let preferredBreed=0
 try{preferredBreed=Number(localStorage.getItem('sora-breed'))}catch{}
 switchBreed(preferredBreed)
-onresize=draw;draw()
+onresize=draw;window.addEventListener?.("resize",()=>{if(feeding)parkSpoon()});draw()
 function tick(now){
  let dt=Math.min(.09,(now-last)/1000)
  if(dt>=.016){
@@ -770,7 +860,7 @@ function tick(now){
  advance(Math.min(.045,dt));let eating=feeding;updateMeal(dt);mixMusic()
  if(playing){time=(time+dt)%8;seek.value=time}
  if(spin&&!game&&!flipping)a+=.52*dt
- let enabled=aim&&(followOn||game)&&!sleeping&&!spin&&elapsed>2.1,ex=(enabled?tx:0)-lookX,ey=(enabled?ty:0)-lookY
+ let enabled=aim&&(followOn||game||feeding)&&!sleeping&&!spin&&elapsed>2.1,ex=(enabled?tx:0)-lookX,ey=(enabled?ty:0)-lookY
  lookX+=ex*(1-Math.exp(-dt*10));lookY+=ey*(1-Math.exp(-dt*10))
  paint();if(eating||flipping||callAge<1.72||openMouth>.001||sleeping||sleepMix>.001||game||focus>.001||pawAge<1.2||chin>.001||playing||spin||active||Math.abs(ex)+Math.abs(ey)>.0001){
  pose(time);draw()

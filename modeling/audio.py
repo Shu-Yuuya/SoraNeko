@@ -8,15 +8,6 @@ def save(name,x,p):
  with wave.open(str(root/(name+'.wav')),'wb') as f:
   f.setparams((1,2,sr,0,'NONE',''))
   f.writeframes(np.int16(x*p*32767/max(abs(x))).tobytes())
-for i in range(3):
- t=np.arange(9000)/sr
- noise=lambda lo,hi:sosfilt(butter(2,[lo,hi],fs=sr,btype='band',output='sos'),rng.normal(size=len(t)))
- x=noise(650,3200)*np.exp(-((t-.065)/.031)**2)*.24
- for start,hz,amp,dec in [(.052,590,.31,.025),(.089,940,1,.019),(.105,1380,.46,.014),(.155,580,.24,.038),(.21,720,.16,.022)]:
-  u=np.maximum(t-start-rng.uniform(-.004,.004),0)
-  v=u/dec
-  x+=amp*(1-np.exp(-u*1500))*np.exp(-v)*(np.sin(2*np.pi*hz*rng.uniform(.88,1.13)*(u+.83*dec*(1-np.exp(-v))))+.55*noise(900,4700))
- save('lick'+str(i),x,.79)
 beat=60/72
 song=np.zeros(sr*40)
 def note(m,b,vol,d=1):
