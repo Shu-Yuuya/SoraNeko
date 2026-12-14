@@ -1,6 +1,6 @@
 # Sora · 小空陪伴
 
-**[Windows 版をダウンロード · 下载 SoraKuro.exe](https://github.com/Shu-Yuuya/SoraNeko/raw/refs/heads/downloads/windows/2.7.1/SoraKuro.exe)**　｜　[全バージョン / 历史版本](https://github.com/Shu-Yuuya/SoraNeko/tree/downloads)　｜　[SHA-256](https://github.com/Shu-Yuuya/SoraNeko/blob/downloads/SHA256SUMS)
+**[Windows 版をダウンロード · 下载 SoraSoft.exe](https://github.com/Shu-Yuuya/SoraNeko/raw/refs/heads/downloads/windows/2.7.2/SoraSoft.exe)**　｜　[全バージョン / 历史版本](https://github.com/Shu-Yuuya/SoraNeko/tree/downloads)　｜　[SHA-256](https://github.com/Shu-Yuuya/SoraNeko/blob/downloads/SHA256SUMS)
 
 小空と少し遊んでいきませんか？　マウスで頭をなでたり、スプーンでサーモンをあげたりできる、日中二言語の小さな 3D アプリです。バク宙もできます。
 
@@ -18,7 +18,7 @@
 | 猫じゃらしは前足の近くで動かしてみてください。 | 把绒球移动到前爪附近，看看它能抓到几次。 |
 | 音は最初の操作後に流れます。音楽の音量は設定から調整できます。 | 首次互动后播放声音。音乐有独立开关，音量在设置里调整。 |
 
-EXE は未署名です。配布ファイルは [チェックサム一覧](https://github.com/Shu-Yuuya/SoraNeko/blob/downloads/SHA256SUMS) と照合できます。Windows 启动器会在本机解压内嵌页面并调用浏览器，未做代码签名。可在 PowerShell 执行 `Get-FileHash .\SoraKuro.exe -Algorithm SHA256` 核对下载文件。
+EXE は未署名です。配布ファイルは [チェックサム一覧](https://github.com/Shu-Yuuya/SoraNeko/blob/downloads/SHA256SUMS) と照合できます。Windows 启动器会在本机解压内嵌页面并调用浏览器，未做代码签名。可在 PowerShell 执行 `Get-FileHash .\SoraSoft.exe -Algorithm SHA256` 核对下载文件。
 
 ## ソースから実行 / 从源码运行
 
@@ -28,7 +28,7 @@ Python 3.12 で確認しています。モデルと音声は同梱済みです�
 python build.py
 ```
 
-用支持 WebGL 的浏览器打开 `dist/SoraKuro.html`。双击源码目录里的 `src/index.html` 无法加载内嵌资源。生成 Windows 版需要 .NET Framework 4.x 的 C# 编译器。
+用支持 WebGL 的浏览器打开 `dist/SoraSoft.html`。双击源码目录里的 `src/index.html` 无法加载内嵌资源。生成 Windows 版需要 .NET Framework 4.x 的 C# 编译器。
 
 ```powershell
 python build.py --exe
@@ -54,6 +54,7 @@ Node.js はテスト時に使います。模擬環境での表情・音声・操
 
 | 版 | Windows | ソース / 源码 | 変更点 | 更新内容 |
 |---|---|---|---|---|
+| 2.7.2 | [SoraSoft.exe](https://github.com/Shu-Yuuya/SoraNeko/raw/refs/heads/downloads/windows/2.7.2/SoraSoft.exe) | [code](https://github.com/Shu-Yuuya/SoraNeko/tree/1ee4f253091c1fbe4df563977d1a06edc036311d) · [ZIP](https://github.com/Shu-Yuuya/SoraNeko/archive/1ee4f253091c1fbe4df563977d1a06edc036311d.zip) | 頭をなでた時と食後の鳴き声の冒頭ノイズを低減 | 降低摸头和饭后猫叫的起始杂音，调整口型同步 |
 | 2.7.1 | [SoraKuro.exe](https://github.com/Shu-Yuuya/SoraNeko/raw/refs/heads/downloads/windows/2.7.1/SoraKuro.exe) | [code](https://github.com/Shu-Yuuya/SoraNeko/tree/824e2e9ed1817fcbd546ab723913e08696af6c7a) · [ZIP](https://github.com/Shu-Yuuya/SoraNeko/archive/824e2e9ed1817fcbd546ab723913e08696af6c7a.zip) | 黒ねこちゃんに改名。食事音を 15% 下げた版 | 更名小黑猫，咂嘴音量降低 15% |
 | 2.7 | [SoraLantern.exe](https://github.com/Shu-Yuuya/SoraNeko/raw/refs/heads/downloads/windows/2.7/SoraLantern.exe) | [code](https://github.com/Shu-Yuuya/SoraNeko/tree/ef6d4f1f7c55000c5620f268f90ce8a910156d19) · [ZIP](https://github.com/Shu-Yuuya/SoraNeko/archive/ef6d4f1f7c55000c5620f268f90ce8a910156d19.zip) | ブリティッシュショートヘアを提灯ねこに交代 | 灯笼猫替换蓝猫，重绘猫爪 |
 | 2.6 | [SoraPurr.exe](https://github.com/Shu-Yuuya/SoraNeko/raw/refs/heads/downloads/windows/2.6/SoraPurr.exe) | [code](https://github.com/Shu-Yuuya/SoraNeko/tree/0518e909b4bbf5d93cc450500913911e97fde0ed) · [ZIP](https://github.com/Shu-Yuuya/SoraNeko/archive/0518e909b4bbf5d93cc450500913911e97fde0ed.zip) | 吹き出しを表示専用に変更。食後の鳴き声を追加 | 只读气泡与饭后猫叫 |
