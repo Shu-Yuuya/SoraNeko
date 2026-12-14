@@ -1,5 +1,5 @@
 
-const jp={"拖动空白处旋转":"背景をドラッグして回転","收起勺子":"スプーンをしまう","投喂":"おやつ","三文鱼来啦！":"サーモンだよ！","吃光啦，喵～":"ごちそうさま、にゃ～","♫ 音乐":"♫ 音楽","♫ 音乐关":"♫ 音楽オフ","音乐音量":"音楽の音量","猫咪品种":"猫種","伯曼猫":"バーマン","英短蓝猫":"ブリショー","橘白美短":"茶白アメショ","后空翻":"バク宙","起飞！":"ジャンプ！","看好了，只翻一次！":"見ててね、一回だけだよ！","稳稳落地！":"着地成功！","叫小空": "ソラを呼ぶ", "静音": "ミュート", "小空的音量": "ソラの音量", "摸摸头": "頭をなでる", "挠下巴": "あごをなでる", "击掌": "ハイタッチ", "逗猫棒": "猫じゃらし", "打个盹": "お昼寝", "设置与来源": "設定・クレジット", "动画进度": "アニメーションの再生位置", "关闭跟随": "視線追従をオフ", "暂停动作": "一時停止", "显示骨架": "ボーンを表示", "正面": "正面", "侧面": "横から", "复位": "視点を戻す", "关闭描边": "輪郭線をオフ", "自动旋转": "自動回転", "导出基础 GLB": "基本モデルを保存（GLB）", "实录来源 · Wikimedia Commons": "録音素材 · Wikimedia Commons", "摸头采用 Dan Crosby 的短叫，挠下巴采用 Tobias Puderer 的长叫。猫叫经剪辑、滤波、重采样及音量调整，录音改编沿用": "頭をなでたときの短い鳴き声は Dan Crosby、あごをかいたときの長い鳴き声は Tobias Puderer による録音です。鳴き声は切り出し、フィルター処理、リサンプリング、音量調整を行いました。加工後の音源にも同じライセンスを適用しています。", "· Mysid，公有领域。仅在打盹时播放，经过滤波与交叉淡化处理。": "· Mysid（パブリックドメイン）。フィルター処理とクロスフェードを施し、お昼寝のときだけ再生します。", "Sora · 静态预览": "Sora · 静止画プレビュー", "开启跟随": "視線追従をオン", "开启声音": "ミュート解除", "音频不可用": "音声を再生できません", "小空听到你啦": "ソラが気づいたよ", "轻点小空，叫醒它": "ソラをタップして起こそう", "摸头、挠下巴或碰前爪 · 拖动空白处旋转": "頭・あご・前足にタッチ · 背景をドラッグして回転", "收起逗猫棒": "猫じゃらしをしまう", "啪！和小空击掌了": "ソラとハイタッチ！", "小空抬起了下巴…": "ソラがあごを上げたよ", "叫醒小空": "ソラを起こす", "播放动作": "再生", "隐藏骨架": "ボーンを隠す", "开启描边": "輪郭線をオン", "暂停": "回転を止める", "小空陪伴 · Sora": "ソラといっしょ · Sora", "小空": "ソラ"},rev=new Map(Object.entries(jp).map(([a,b])=>[b,a]))
+const jp={"拖动空白处旋转":"背景をドラッグして回転","收起勺子":"スプーンをしまう","投喂":"おやつ","三文鱼来啦！":"サーモンだよ！","吃光啦，喵～":"ごちそうさま、にゃ～","♫ 音乐":"♫ 音楽","♫ 音乐关":"♫ 音楽オフ","音乐音量":"音楽の音量","猫咪品种":"猫種","伯曼猫":"バーマン","灯笼猫":"提灯ねこ","橘白美短":"茶白アメショ","后空翻":"バク宙","起飞！":"ジャンプ！","看好了，只翻一次！":"見ててね、一回だけだよ！","稳稳落地！":"着地成功！","叫小空": "ソラを呼ぶ", "静音": "ミュート", "小空的音量": "ソラの音量", "摸摸头": "頭をなでる", "挠下巴": "あごをなでる", "击掌": "ハイタッチ", "逗猫棒": "猫じゃらし", "打个盹": "お昼寝", "设置与来源": "設定・クレジット", "动画进度": "アニメーションの再生位置", "关闭跟随": "視線追従をオフ", "暂停动作": "一時停止", "显示骨架": "ボーンを表示", "正面": "正面", "侧面": "横から", "复位": "視点を戻す", "关闭描边": "輪郭線をオフ", "自动旋转": "自動回転", "导出基础 GLB": "基本モデルを保存（GLB）", "实录来源 · Wikimedia Commons": "録音素材 · Wikimedia Commons", "摸头采用 Dan Crosby 的短叫，挠下巴采用 Tobias Puderer 的长叫。猫叫经剪辑、滤波、重采样及音量调整，录音改编沿用": "頭をなでたときの短い鳴き声は Dan Crosby、あごをかいたときの長い鳴き声は Tobias Puderer による録音です。鳴き声は切り出し、フィルター処理、リサンプリング、音量調整を行いました。加工後の音源にも同じライセンスを適用しています。", "· Mysid，公有领域。仅在打盹时播放，经过滤波与交叉淡化处理。": "· Mysid（パブリックドメイン）。フィルター処理とクロスフェードを施し、お昼寝のときだけ再生します。", "Sora · 静态预览": "Sora · 静止画プレビュー", "开启跟随": "視線追従をオン", "开启声音": "ミュート解除", "音频不可用": "音声を再生できません", "小空听到你啦": "ソラが気づいたよ", "轻点小空，叫醒它": "ソラをタップして起こそう", "摸头、挠下巴或碰前爪 · 拖动空白处旋转": "頭・あご・前足にタッチ · 背景をドラッグして回転", "收起逗猫棒": "猫じゃらしをしまう", "啪！和小空击掌了": "ソラとハイタッチ！", "小空抬起了下巴…": "ソラがあごを上げたよ", "叫醒小空": "ソラを起こす", "播放动作": "再生", "隐藏骨架": "ボーンを隠す", "开启描边": "輪郭線をオン", "暂停": "回転を止める", "小空陪伴 · Sora": "ソラといっしょ · Sora", "小空": "ソラ"},rev=new Map(Object.entries(jp).map(([a,b])=>[b,a]))
 let lang=(navigator.language||'').startsWith('ja')?'ja':'zh'
 try{let n=localStorage.getItem('sora-lang');if(n==='ja'||n==='zh')lang=n}catch{}
 function tr(key){return lang==='ja'?(jp[key]||key):key}
@@ -24,8 +24,8 @@ function setLang(n){
 setLang(lang)
 
 let bytes=Uint8Array.from(atob('{{asset:models/SoraTouch.glb}}'),s=>s.charCodeAt(0)),len=new DataView(bytes.buffer).getUint32(12,true),j=JSON.parse(new TextDecoder().decode(bytes.slice(20,20+len))),start=len+28;
-const breedFiles=[bytes,...["{{asset:models/BritishBluePlus.glb}}", "{{asset:models/AmericanTabbyPlus.glb}}"]]
-const breedNames=['SoraTouch.glb','BritishBluePlus.glb','AmericanTabbyPlus.glb']
+const breedFiles=[bytes,...["{{asset:models/Lantern.glb}}", "{{asset:models/AmericanTabbyPlus.glb}}"]]
+const breedNames=['SoraTouch.glb','Lantern.glb','AmericanTabbyPlus.glb']
 const breedSelect=document.getElementById('breed')
 let breedIndex=0
 save.onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([breedFiles[breedIndex]],{type:'model/gltf-binary'}));a.download=breedNames[breedIndex];a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
@@ -36,7 +36,7 @@ function sh(t,s){let a=gl.createShader(t);gl.shaderSource(a,s);gl.compileShader(
 sh(gl.VERTEX_SHADER,`attribute vec3 pos,n,col;uniform vec4 rot;uniform float edge,flatColor,fineCoat;uniform vec2 size;varying vec3 color;
 vec3 turn(vec3 v){float z=v.x*rot.y+v.z*rot.x;return vec3(v.x*rot.x-v.z*rot.y,v.y*rot.z-z*rot.w,z*rot.z+v.y*rot.w);}
 void main(){vec3 q=turn(pos*10.-vec3(.1,1.746,.12));gl_Position=vec4(q.xy*size,-q.z*.18,1.);vec3 N=turn(n);float L=dot(N,vec3(-.48,.78,.405));gl_Position.xyz+=edge*N*vec3(.013*size,-.00234);color=pow(col,vec3(.45455));
-if(flatColor<.5){if(fineCoat>.5){color*=mix(vec3(.70,.645,.658),vec3(1.,.997,.985),smoothstep(-.135,.165,L));}else color*=L>.015?vec3(1.,.997,.985):vec3(.695,.627,.631);if(N.z<.28&&L>.09)color=mix(color,vec3(1.,.957,.851),.71);}
+if(flatColor<.5){if(fineCoat>.5){color*=mix(vec3(.70,.645,.658),vec3(1.,.997,.985),smoothstep(-.135,.165,L));}else color*=L>.015?vec3(1.,.997,.985):vec3(.695,.627,.631);if(N.z<(fineCoat>1.5?.15:.28)&&L>.09)color=mix(color,vec3(1.,.957,.851),fineCoat>1.5?.36:.71);}
 if(edge>.5)color=vec3(.173,.125,.141);}
 `)
 sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 color;void main(){gl_FragColor=vec4(color,1.);}');gl.linkProgram(p);gl.useProgram(p);gl.enable(gl.DEPTH_TEST);
@@ -65,6 +65,16 @@ function express(t){
  blink=Math.max(blink,sleepMix,bliss,.52*bob);let dx=(lookX-.13*Math.sin(t*Math.PI/4)*Math.abs(lookX))*(1-blink),dy=lookY*(1-blink)
  for(let {m,base,targets:T} of eyes){
  for(let k=0;k<base.length;k++)m.pos[k]=base[k]+blink*T[0][k]+(T.length>1?dx*T[1][k]+dy*T[2][k]:0)
+ // Follow the convex eye surface during partial blinks and diagonal gaze.
+ if(breedIndex===1&&T.length>1){
+  const side=Math.sign(base[0])
+  for(let k=0;k<base.length;k+=3){
+   const X=m.pos[k]*10,Y=m.pos[k+1]*10,U=X-side*.405
+   const V=base[k+1]*10-2.608+dy*T[2][k+1]*10
+   const surface=.282+.85*Math.sqrt(Math.max(.001,1-(X/.963)**2-((Y-2.51)/.849)**2))+.057*Math.exp(-((X/.26)**2)-((Y-2.14)/.21)**2)
+   m.pos[k+2]=.1*(surface+(.018+.097*(1-(U/.372)**2-(V/.462)**2)+.005*Math.floor(k/(3*18*64)))*(1-blink)-.014*blink)
+  }
+ }
  }
 }
 function headPoint(){
@@ -244,6 +254,11 @@ function lips(){
  if(openMouth<.015)return
  let M=world[5],arr=[],rot=.055
  function vertex(x,y,light){
+ if(breedIndex===1){
+  const X=.84*x,Y=2.15+.83*(y-1.999),Z=.282+.85*Math.sqrt(1-(X/.963)**2-((Y-2.51)/.849)**2)+.057*Math.exp(-((X/.26)**2)-((Y-2.14)/.21)**2)+.015
+  for(let i=0;i<12;i+=4)arr.push(.1*(M[i]*X+M[i+1]*(Y-2.12)+M[i+2]*(Z-.254))+M[i+3])
+  arr.push(0,0,1,...(light?[.94,.27,.23]:[.018,.006,.012]));return
+ }
  let v=(y-2.36)/.82,r=Math.pow(1-v*v,.425)
  let z=.818*r*Math.sqrt(1-(x/(.964*r*(1-.105*v)))**2)+.146*Math.exp(-(((v+.36)/.33)**2)-(x/.37)**2)+.012
  let X=.837*x,Y=.867*(y-2.36),xx=.1*(X*Math.cos(rot)-Y*Math.sin(rot)),yy=.1*(.37+X*Math.sin(rot)+Y*Math.cos(rot)),zz=.1*(.049+.88*z)
@@ -288,7 +303,7 @@ function pick(e){
  for(let s of [-1,1])if(dist(pawPoint(s),.31,.32)<1)return s
  if(dist(project(5,0,-.065,.66),.52,.235)<1)return 'chin'
  }
- return dist(headPoint(),.84,.78)<1?'head':null
+ return dist(headPoint(),breedIndex===1?.96:.84,breedIndex===1?.85:.78)<1?'head':null
 }
 let pull=0,ft=9,oldA=0,oldH=0,oldZ=1,handTime=0,gesture=0
 const flipButton=$('flip')
@@ -316,6 +331,7 @@ function placeHand(){
  }}
  let dx=isChin?.068:-.045+.086*wave,dy=isChin?-.216+.018*wave:1.007-.018*wave,dz=isChin?.509:.208-.083*wave
  if(isChin){dx-=S*.199;dz-=C*.199}
+ if(breedIndex===1)dy+=isChin?-.09:.131
  dx+=(1-enter)*.9;dy+=(isChin?-1:1)*.62*(1-enter);dz+=.55*(1-enter)
  let scale=.28+.72*enter
  for(let r=0;r<3;r++){
@@ -371,7 +387,7 @@ const morsel=()=>snackMesh([[0,0,0,.096,.08,.09,[1,.211,.086]],[-.02,.02,0,.021,
 const food=Array.from({length:3},morsel)
 const feedBtn=$('feed')
 let tray,mealView,mealSpin,clipIndex=0
-function mouthPoint(){return project(5,.02,.035,.84)}
+function mouthPoint(){return breedIndex===1?project(5,0,.03,.856):project(5,.02,.035,.84)}
 function parkSpoon(){
  const [x,y,r]=mouthPoint()
  tray.x=tray.gx=Math.min(c.clientWidth-.4*r,x+1.16*r)
@@ -476,7 +492,7 @@ function drawSnack(){
  const enter=ease(mealTime/.24)*(tray.n===3?ease((1.58-u)/.49):1)
  if(enter<=0)return
  // Invert the orthographic camera on a plane just in front of the muzzle.
- const pos=[0,4,8].map(i=>H[i+3]+H[i]*.002+H[i+1]*.0035+H[i+2]*.084)
+ const pos=[0,4,8].map(i=>H[i+3]+(breedIndex===1?H[i+1]*.003+H[i+2]*.0856:H[i]*.002+H[i+1]*.0035+H[i+2]*.084))
  const free=1-tray.dock
  const depth=.023+.028*free
  pos[0]+=.1*(tray.x-x)/r*free
@@ -860,7 +876,7 @@ function switchBreed(index){
  j=JSON.parse(new TextDecoder().decode(file.subarray(20,20+len)))
  for(const target of [gl.ARRAY_BUFFER,gl.ELEMENT_ARRAY_BUFFER])gl.bufferData(target,file.subarray(start),gl.DYNAMIC_DRAW)
  bindCoat()
- gl.uniform1f(gl.getUniformLocation(p,'fineCoat'),index?1:0)
+ gl.uniform1f(gl.getUniformLocation(p,'fineCoat'),index===1?2:index?1:0)
  breedIndex=index
  pose(time);draw()
  try{localStorage.setItem('sora-breed',String(index))}catch{}

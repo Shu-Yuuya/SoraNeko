@@ -1,6 +1,6 @@
 process.chdir(require('path').resolve(__dirname,'..','dist'))
 require('fs').mkdirSync('CatWork',{recursive:true})
-const fs=require('fs'),s=fs.readFileSync('SoraPurr.html','utf8').split('<script>')[1].split('</script>')[0]
+const fs=require('fs'),s=fs.readFileSync('SoraLantern.html','utf8').split('<script>')[1].split('</script>')[0]
 new Function(s)
 const NodeFilter={SHOW_TEXT:4},state={},localStorage={getItem:n=>state[n],setItem:(n,v)=>state[n]=v}
 let heart={style:{}},rub={style:{},setPointerCapture(){}},follow={}
@@ -22,7 +22,7 @@ function shot(k){fs.writeFileSync('CatWork/frame'+k+'.bin',Buffer.concat(meshes.
 setLang('ja');if(tr('后空翻')!=='バク宙'||translateText('摸摸头')!=='頭をなでる'||!scoreText(3).includes('3 回'))throw Error('ja')
 setLang('zh');if(translateText('あごをなでる')!=='挠下巴'||!translateText('前足の近くでじゃらしてね · キャッチ 3 回').includes('3 次'))throw Error('zh')
 
-setLang('ja');check(tr('英短蓝猫')==='ブリショー','breed translation');setLang('zh')
+setLang('ja');check(tr('灯笼猫')==='提灯ねこ','breed translation');setLang('zh')
 for(const k of [1,2,0,2,1]){
  breedSelect.value=String(k);breedSelect.onchange()
  let file=fs.readFileSync('../assets/models/'+breedNames[k])

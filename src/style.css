@@ -21,3 +21,4 @@ body{margin:0;background:linear-gradient(#d2e2ee,#a3b9d5);font:14px system-ui;co
 
 
 #rotateHint:not([hidden]){display:block;color:#57717f;font-size:11px;margin-top:11px}@media(max-height:530px),(max-width:610px){#rotateHint:not([hidden]){display:none}}
+#bubble svg{width:24px;height:23px;color:#d27875;transform:rotate(-9deg)}@media(max-width:600px){#bubble svg{width:18px;height:18px}}

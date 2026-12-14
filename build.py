@@ -31,7 +31,7 @@ def build_html():
     for name in ('style.css', 'game.js'):
         template = template.replace('{{' + name + '}}', (SRC / name).read_text('utf-8'))
     html = re.sub(r'\{\{asset:([A-Za-z0-9_./-]+)\}\}', embed, template).encode()
-    (OUT / 'SoraPurr.html').write_bytes(html)
+    (OUT / 'SoraLantern.html').write_bytes(html)
     print('HTML SHA-256:', hashlib.sha256(html).hexdigest())
     return html
 
@@ -44,10 +44,10 @@ def build_exe(html):
         raise SystemExit('C# compiler not found. Install .NET Framework 4.x.')
     (OUT / 'Sora.gz').write_bytes(gzip.compress(html, compresslevel=6, mtime=0))
     subprocess.run([str(compiler), '/nologo', '/platform:anycpu', '/target:winexe',
-                    '/optimize+', '/win32icon:windows\\sora.ico', '/out:dist\\SoraPurr.exe',
+                    '/optimize+', '/win32icon:windows\\sora.ico', '/out:dist\\SoraLantern.exe',
                     '/r:System.Windows.Forms.dll', '/resource:dist\\Sora.gz,Sora.gz',
                     'windows\\Sora.cs'], cwd=ROOT, check=True)
-    print('Built', OUT / 'SoraPurr.exe')
+    print('Built', OUT / 'SoraLantern.exe')
 
 
 if __name__ == '__main__':

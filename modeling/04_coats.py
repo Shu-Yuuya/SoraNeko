@@ -11,7 +11,7 @@ def view(i):
  return np.frombuffer(buf,'<u2' if a['componentType']==5123 else '<f4',count=a['count']*(3 if a['type']=='VEC3' else 1),offset=v['byteOffset']).reshape(-1,3)
 def color(h):return np.tile(rgb(h),(len(P),1))
 cream=rgb('fff5df');orange=rgb('f39c4e');ginger=rgb('b95121');blue=rgb('7f91ad')
-for bluecat,name in [(True,'BritishBlue'),(False,'AmericanTabby')]:
+for bluecat,name in [(False,'AmericanTabby')]:
  g=json.loads(b[20:20+l]);buf=bytearray(b[28+l:])
  for i,m in enumerate(g['meshes']):
   pr=m['primitives'][0];a=pr['attributes'];V=view(a['POSITION']);N=view(a['NORMAL']);F=view(pr['indices']);K=view(a['COLOR_0'])
