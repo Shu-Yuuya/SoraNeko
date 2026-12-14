@@ -1,6 +1,6 @@
 process.chdir(require('path').resolve(__dirname,'..','dist'))
 require('fs').mkdirSync('CatWork',{recursive:true})
-const fs=require('fs'),s=fs.readFileSync('SoraLantern.html','utf8').split('<script>')[1].split('</script>')[0]
+const fs=require('fs'),s=fs.readFileSync('SoraKuro.html','utf8').split('<script>')[1].split('</script>')[0]
 new Function(s)
 const NodeFilter={SHOW_TEXT:4},state={},localStorage={getItem:n=>state[n],setItem:(n,v)=>state[n]=v}
 let heart={style:{}},rub={style:{},setPointerCapture(){}},follow={}
@@ -22,7 +22,7 @@ function shot(k){fs.writeFileSync('CatWork/frame'+k+'.bin',Buffer.concat(meshes.
 setLang('ja');if(tr('后空翻')!=='バク宙'||translateText('摸摸头')!=='頭をなでる'||!scoreText(3).includes('3 回'))throw Error('ja')
 setLang('zh');if(translateText('あごをなでる')!=='挠下巴'||!translateText('前足の近くでじゃらしてね · キャッチ 3 回').includes('3 次'))throw Error('zh')
 
-setLang('ja');check(tr('灯笼猫')==='提灯ねこ','breed translation');setLang('zh')
+setLang('ja');check(tr('小黑猫')==='黒ねこちゃん','breed translation');setLang('zh')
 for(const k of [1,2,0,2,1]){
  breedSelect.value=String(k);breedSelect.onchange()
  let file=fs.readFileSync('../assets/models/'+breedNames[k])
@@ -91,7 +91,7 @@ for(let breed=0;breed<3;breed++){
  check(tray.total===1&&spoon.out.every(Number.isFinite),'stop when away')
  offer();run(63)
  check(tray.total===3&&nodes.length===countBefore+4,'finish one serving')
- check(tray.track.gain.gain.value===.92&&voice.id==='head','soft meal')
+ check(tray.track.gain.gain.value===.782&&voice.id==='head','soft meal')
  check(voice.start>=tray.track.start+tray.track.duration+.11,'no overlap')
  run(76);check(nodes.length===countBefore+4,'exactly one meow');check(tray.n===0&&tray.total===3,'refill')
  $('feed').onclick()
