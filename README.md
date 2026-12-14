@@ -1,13 +1,14 @@
 # Sora · Downloads / ダウンロード / 版本下载
 
-**[2.7.1 · SoraKuro.exe](https://github.com/Shu-Yuuya/SoraNeko/raw/refs/heads/downloads/windows/2.7.1/SoraKuro.exe)**　｜　[SHA-256](https://github.com/Shu-Yuuya/SoraNeko/blob/downloads/SHA256SUMS)　｜　[ソース / 最新源码](https://github.com/Shu-Yuuya/SoraNeko)
+**[2.7.2 · SoraSoft.exe](https://github.com/Shu-Yuuya/SoraNeko/raw/refs/heads/downloads/windows/2.7.2/SoraSoft.exe)**　｜　[SHA-256](https://github.com/Shu-Yuuya/SoraNeko/blob/downloads/SHA256SUMS)　｜　[ソース / 最新源码](https://github.com/Shu-Yuuya/SoraNeko)
 
 Windows では EXE を保存し、Edge または Chrome が使える PC で起動します。ファイルはコード署名されていません。各版のソースはメインページの一覧から取得できます。
 
-Windows 用户可直接下载 EXE，在有 Edge 或 Chrome 的电脑上打开。文件未做代码签名。各版源码见仓库首页的版本记录。可用 PowerShell 的 `Get-FileHash .\SoraKuro.exe -Algorithm SHA256` 核对文件。
+Windows 用户可直接下载 EXE，在有 Edge 或 Chrome 的电脑上打开。文件未做代码签名。各版源码见仓库首页的版本记录。可用 PowerShell 的 `Get-FileHash .\SoraSoft.exe -Algorithm SHA256` 核对文件。
 
 | 版 | Windows | 変更点 | 更新内容 |
 |---|---|---|---|
+| 2.7.2 | [SoraSoft.exe](https://github.com/Shu-Yuuya/SoraNeko/raw/refs/heads/downloads/windows/2.7.2/SoraSoft.exe) | 頭をなでた時と食後の鳴き声の冒頭ノイズを低減 | 降低摸头和饭后猫叫的起始杂音，调整口型同步 |
 | 2.7.1 | [SoraKuro.exe](https://github.com/Shu-Yuuya/SoraNeko/raw/refs/heads/downloads/windows/2.7.1/SoraKuro.exe) | 黒ねこちゃんに改名。食事音を 15% 下げた版 | 更名小黑猫，咂嘴音量降低 15% |
 | 2.7 | [SoraLantern.exe](https://github.com/Shu-Yuuya/SoraNeko/raw/refs/heads/downloads/windows/2.7/SoraLantern.exe) | ブリティッシュショートヘアを提灯ねこに交代 | 灯笼猫替换蓝猫，重绘猫爪 |
 | 2.6 | [SoraPurr.exe](https://github.com/Shu-Yuuya/SoraNeko/raw/refs/heads/downloads/windows/2.6/SoraPurr.exe) | 吹き出しを表示専用に変更。食後の鳴き声を追加 | 只读气泡与饭后猫叫 |
