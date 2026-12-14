@@ -1,5 +1,2 @@
-* text=auto eol=lf
-*.wav binary
-*.glb binary
-*.png binary
-*.ico binary
+*.exe binary
+*.xz binary
