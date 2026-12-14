@@ -2,3 +2,8 @@ body{margin:0;background:linear-gradient(#d2e2ee,#a3b9d5);font:14px system-ui;co
 #breed:focus-visible{outline:2px solid #31546b}
 @media(max-width:510px){#breed{font-size:12px;margin-left:5px;padding:4px;vertical-align:0}}
 @media(max-width:365px){#breed{display:block;margin:3px 0}#breed+br{display:none}}
+
+#feed{background:#ffe0c7;color:#854628}#feed:hover{background:#ffc395}
+.song{display:flex;align-items:center;justify-content:center;gap:6px;margin:5px 0 12px;font-size:13px}
+#musicVol{accent-color:#42766f;width:125px}#musicBtn.on{background:#42766f}
+@media(max-width:600px){footer button{width:23%;padding:7px 1px;margin:2px}#audioBar{width:66vw;flex-wrap:wrap;gap:4px}#audioBar button{font-size:11px;padding:6px}#volume{max-width:62px}}

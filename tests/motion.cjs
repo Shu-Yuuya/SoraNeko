@@ -1,6 +1,6 @@
 process.chdir(require('path').resolve(__dirname,'..','dist'))
 require('fs').mkdirSync('CatWork',{recursive:true})
-const fs=require('fs'),s=fs.readFileSync('SoraFlip.html','utf8').split('<script>')[1].split('</script>')[0]
+const fs=require('fs'),s=fs.readFileSync('SoraSnack.html','utf8').split('<script>')[1].split('</script>')[0]
 new Function(s)
 const NodeFilter={SHOW_TEXT:4},state={},localStorage={getItem:n=>state[n],setItem:(n,v)=>state[n]=v}
 let heart={style:{}},rub={style:{},setPointerCapture(){}},follow={}

@@ -1,4 +1,8 @@
-# Sora 2.2 ｜ 3D 猫ふれあいアプリ
+# Sora 2.3 ｜ 3D 猫ふれあいアプリ
+
+「おやつ」でサーモンを3口食べます。初回操作でオリジナル曲 Window Seat が流れます。音楽ボタンでオン・オフ、設定で音量を変更できます。咀嚼音は合成音です。音源の再生成には Python、NumPy、SciPy で python modeling/audio.py を実行してください。通常のビルドには不要です。
+
+点击投喂，猫咪会分三口吃掉三文鱼。首次互动后播放原创钢琴曲 Window Seat，音乐开关和设置里的音乐音量会自动保存。咂嘴声为合成音效。离线音频已内置。
 
 WebGL と Web Audio API を使った、オフラインで動作する日中二言語の試作アプリです。
 ブラウザー上の処理は JavaScript、Windows 用の起動プログラムは C#、モデル生成は Python で実装しています。制作には生成 AI（ChatGPT / Codex）を使用しました。
@@ -8,29 +12,21 @@ WebGL と Web Audio API を使った、オフラインで動作する日中二�
 ZIP を解凍し、build.py があるフォルダーで以下を実行してください。Python 3.12 で動作確認済みです。モデルと音声は同梱しているので、通常のビルドには Python の標準ライブラリだけで足ります。
 
 1. 「python build.py」を実行します。Windows で python が見つからない場合は「py build.py」をお試しください。
-2. 「dist/SoraFlip.html」を WebGL が使える Edge または Chrome で開きます。src/index.html はビルド用のテンプレートです。
-3. Windows 用 EXE も作る場合は「python build.py --exe」を実行します。.NET Framework 4.x の csc.exe を使います。出力先は dist/SoraFlip.exe です。
+2. 「dist/SoraSnack.html」を WebGL が使える Edge または Chrome で開きます。src/index.html はビルド用のテンプレートです。
+3. Windows 用 EXE も作る場合は「python build.py --exe」を実行します。.NET Framework 4.x の csc.exe を使います。出力先は dist/SoraSnack.exe です。
 
 左上で猫種、右上で言語を選択できます。ドラッグで視点を回転、ホイールで拡大・縮小します。音声は最初の操作後に有効になります。右上の設定から骨格を表示できます。
 
 ## コードの読み方
 
 - src/index.html と src/style.css　画面構成とレイアウト
-- src/game.js　ゲーム本体。以下はソースファイルの行番号です。
-
-| 行の目安 | 主な処理 |
-| --- | --- |
-| 1–46 | 翻訳辞書、初期化、WebGL のシェーダー |
-| 47–98 | メッシュとボーンの読み込み、表情、入力 |
-| 99–194 | 音声の復号、連続再生の制御、音量と口の動きの同期 |
-| 195–296 | 口元の描画、当たり判定、手の配置 |
-| 297 以降 | バク宙の軌道・前脚の逆運動学、各種の操作、スキニングと描画 |
+- src/game.js　ゲーム本体。音楽は mixMusic、投喂（おやつ）は drawSnack と updateMeal、咀嚼音と口元のタイミングは bites で調整できます。
 
 バク宙の動作は src/game.js の flipState、placeFlight、flipJoint、supportLeg で調整できます。GLB 自体のアニメーションには含まれません。ビルド後に node tests/motion.cjs を実行すると全猫種の座標を検証できます。
 
 - assets/models　猫 3 種と手 2 種の GLB。骨格や頂点レイアウトをコードから参照するため、任意の GLB への置き換えには調整が必要です。
 - assets/audio　モノラル 24 kHz、16 bit PCM の WAV。build.py が音声データ部分を取り出して埋め込みます。
-- windows/Sora.cs　HTML を展開し、Edge、Chrome、既定の関連付けの順に起動を試みます。ブラウザー本体は同梱していません。展開先は %LOCALAPPDATA% の SoraCat/Flip-2.2 です。言語などの設定はブラウザーの localStorage に保存されます。
+- windows/Sora.cs　HTML を展開し、Edge、Chrome、既定の関連付けの順に起動を試みます。ブラウザー本体は同梱していません。展開先は %LOCALAPPDATA% の SoraCat/Snack-2.3 です。言語などの設定はブラウザーの localStorage に保存されます。
 
 ## モデルの再生成（任意）
 

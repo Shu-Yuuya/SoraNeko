@@ -1,6 +1,6 @@
 process.chdir(require('path').resolve(__dirname,'..','dist'))
 require('fs').mkdirSync('CatWork',{recursive:true})
-const fs=require('fs'),s=fs.readFileSync('SoraFlip.html','utf8').split('<script>')[1].split('</script>')[0]
+const fs=require('fs'),s=fs.readFileSync('SoraSnack.html','utf8').split('<script>')[1].split('</script>')[0]
 new Function(s)
 const NodeFilter={SHOW_TEXT:4},state={},localStorage={getItem:n=>state[n],setItem:(n,v)=>state[n]=v}
 let heart={style:{}},rub={style:{},setPointerCapture(){}},follow={}
@@ -79,7 +79,17 @@ ac.currentTime+=3;callBtn.onclick();for(let id of Object.keys(bank)){if(!isFinit
  if(obj)fs.writeFileSync('CatWork/hand'+n+'.bin',Buffer.concat([Buffer.from(obj.out.buffer),Buffer.from(obj.F.slice().buffer)]))
  console.log(n,a,z,Math.min(...meshes.map(m=>Math.min(...m.P.filter((_,k)=>k%3===1)))))
 }
-reset(-.43);rub.onclick();run(20);snap(0);scratchBtn.onclick();run(23);snap(1)
+musicBtn.onclick();check(goal===0,'music off');musicBtn.onclick();check(goal>0,'music on')
+for(let breed=0;breed<3;breed++){
+ switchBreed(breed);reset(1.57);let countBefore=nodes.length
+ $('feed').onclick();$('feed').onclick();flipButton.onclick()
+ check(feeding&&nodes.length===countBefore+3&&ft>=duration,'three bites')
+ run(27);check(openMouth>.25&&lean>.9&&spoon.ready,'eating')
+ check(spoon.out.every(Number.isFinite),'spoon')
+ run(104);check(!feeding&&a===1.57&&!$('feed').disabled,'restored')
+}
+console.log('snack tests passed')
+switchBreed(0);reset(-.43);rub.onclick();run(20);snap(0);scratchBtn.onclick();run(23);snap(1)
 setLang('ja');flipButton.onclick();if(!tip.textContent.includes('見てて'))throw Error('status')
 run(8);snap(2);switchBreed(2);run(18);snap(3);run(12);snap(4);run(11);snap(5);run(16);snap(6);run(23);snap(7)
 if(a!==-.43||z!==1||flipButton.disabled||ft<2.1)throw Error('land')
