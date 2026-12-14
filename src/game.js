@@ -373,14 +373,12 @@ const feedBtn=$('feed')
 let tray,mealView,mealSpin,clipIndex=0
 function mouthPoint(){return project(5,.02,.035,.84)}
 function parkSpoon(){
- oneBite=false
  const [x,y,r]=mouthPoint()
  tray.x=tray.gx=Math.min(c.clientWidth-.4*r,x+1.16*r)
  tray.y=tray.gy=y+.61*r
  tray.input=false;tray.dwell=0
 }
 function steerFood(e){
- oneBite=false
  const [x,y,r]=mouthPoint()
  tray.gx=e.clientX;tray.gy=e.clientY-(e.pointerType==='touch'?Math.min(44,.39*r):0)
  tray.input=true
@@ -393,7 +391,7 @@ function mealUI(on){
 }
 function finishMeal(){
  if(!feeding)return
- oneBite=false;feeding=false;aim=false;focus=tx=ty=openMouth=bob=lean=bliss=0
+ feeding=false;aim=false;focus=tx=ty=openMouth=bob=lean=bliss=0
  if(tray.track&&ac)fadeOut(tray.track,.09)
  ;[a,h,z]=mealView;toggle(mealSpin);mealUI(false);help();pose(time);draw()
 }
@@ -408,11 +406,15 @@ feedBtn.onclick=()=>{
 }
 document.addEventListener('keydown',e=>{if(e?.key==='Escape')finishMeal()})
 function bite(){
- if(oneBite){tray.input=false;tray.gx=tray.x;tray.gy=tray.y}
  tray.n++;tray.total++;tray.age=0;tray.dwell=0
  if(ac&&ac.state==='running'){
   tray.track=sound('lick'+clipIndex)
-  tray.track.gain.gain.value=1.84
+  tray.track.gain.gain.value=.92
+  // One soft meow per full spoon, after the final chewing sample.
+  if(tray.n===3){
+   talk('head',tray.track.duration+.12)
+   if(voice&&!voice.silent)voice.gain.gain.value=.76
+  }
   clipIndex=(clipIndex+1)%9
  }
 }
@@ -424,10 +426,6 @@ function updateMeal(dt){
  const t=tray.age
  if(tray.n===3&&t>1.64){
   tray.n=0;tray.track=null;parkSpoon();mealTime=0
- }
- if(oneBite){
-  if(tray.input===false&&tray.age<.72){if(t>.26)parkSpoon()}
-  else {const [x,y]=mouthPoint();tray.gx=x;tray.gy=y;tray.input=true}
  }
  const [x,y,r]=mouthPoint(),k=1-Math.exp(-dt*19)
  tray.x+=(tray.gx-tray.x)*k;tray.y+=(tray.gy-tray.y)*k
@@ -448,7 +446,7 @@ function updateMeal(dt){
  lean=.52*tray.near+.38*tray.dock
  bliss=tray.n===3?ease((u-.42)/.3)*ease((1.51-u)/.45):0
  bob=ease((u+.07)/.2)*ease((.38-u)/.26)+.42*ease((u-.32)/.13)*ease((.68-u)/.23)
- openMouth=.83*Math.max(ease(tray.dwell/.19),ease((.165-u)/.12))+.32*ease((u-.28)/.115)*ease((.535-u)/.14)
+ if(tray.n!==3||u<.6)openMouth=.83*Math.max(ease(tray.dwell/.19),ease((.165-u)/.12))+.32*ease((u-.28)/.115)*ease((.535-u)/.14)
  const curve=tray.track&&levels[tray.track.id]
  if(curve&&u<.68){
   const i=Math.floor(u*50),f=u*50-i
@@ -871,73 +869,51 @@ breedSelect.onchange=()=>switchBreed(Number(breedSelect.value))
 let preferredBreed=0
 try{preferredBreed=Number(localStorage.getItem('sora-breed'))}catch{}
 switchBreed(preferredBreed)
-// Context-sensitive speech bubble. Use explicit actions so a status update never
-// steals keyboard focus or repeats the previous gesture.
-const bubble=$('bubble'),reply=$('reply'),caption=$('caption')
-let promptIndex=0,previousLine='',oneBite=false
+// Read-only reactions. Advance the idle prompt after each interaction.
+const bubble=$('bubble'),caption=$('caption')
+let promptIndex=0,previousLine='',lastMode='idle'
 const prompts=[
- ['想摸摸我的头吗？','頭をなでてくれる？','摸摸头','頭をなでる',()=>rub.onclick()],
- ['下巴这里也拜托啦。','あごの下もお願い。','挠下巴','あごをなでる',scratch],
- ['来碰个爪吧！','ハイタッチしよう！','击掌','ハイタッチ',()=>$('shake').onclick()],
- ['有点想吃三文鱼了…','サーモン食べたいな…','拿出勺子','スプーンを出す',()=>feedBtn.onclick()],
- ['陪我追一会儿绒球吧！','ボールを追いかけたいな！','拿出逗猫棒','じゃらしで遊ぶ',()=>$('toy').onclick()]
+ ['想摸摸我的头吗？','頭をなでてくれる？'],
+ ['下巴这里也拜托啦。','あごの下もお願い。'],
+ ['来碰个爪吧！','ハイタッチしよう！'],
+ ['有点想吃三文鱼了…','サーモン食べたいな…'],
+ ['陪我追一会儿绒球吧！','ボールを追いかけたいな！']
 ]
 function bubbleMode(){
  return ft<duration?'flip':feeding?'food':sleeping?'nap':game?'toy':elapsed<2.35?'pet':pawAge<1.08?'paw':callAge<1.65?'call':'idle'
 }
 function refreshBubble(){
- const mode=bubbleMode(),p=prompts[promptIndex],ja=lang==='ja'
+ const mode=bubbleMode(),ja=lang==='ja'
+ if(mode==='idle'&&lastMode!=='idle')promptIndex=(promptIndex+1)%prompts.length
+ lastMode=mode
  const say=(zh,jp)=>ja?jp:zh
- let line=tip.textContent,action='',title=say('小空','ソラ')
+ let line=tip.textContent,title=say('小空','ソラ')
  if(mode==='idle'){
-  line=p[+ja];action=p[2+Number(ja)]
+  line=prompts[promptIndex][+ja]
   title=say('小空想说','ソラのひとこと')
  }else if(mode==='pet'){
   line=gesture?say('嗯…就是这里。','ん〜、そこそこ。'):say('呼噜呼噜…好舒服。','ゴロゴロ…気持ちいい。')
-  action=say('再摸一下','もう一度')
  }else if(mode==='call'||mode==='paw'){
   line=mode==='call'?say('喵？你叫我呀？','にゃ？ 呼んだ？'):say('啪！碰到啦！','タッチ！')
-  action=say('摸摸头','頭をなでる')
  }else if(mode==='food'){
   title=say('已吃 '+tray.total+' 口',tray.total+' 口食べたよ')
-  line=tray.n===3?say('吃光啦，喵～','ごちそうさま！'):tray.age<.65?say('吧唧吧唧…','もぐもぐ…'):tray.dwell>0?say('让我闻闻…','くんくん…'):say('把勺子送到嘴边吧。','スプーンを口元へ。')
-  action=say('喂一口','ひと口あげる')
+  line=tray.n===3&&tray.age>=(tray.track?.duration??.62)?say('吃光啦，喵～','ごちそうさま！'):tray.age<.65?say('吧唧吧唧…','もぐもぐ…'):tray.dwell>0?say('让我闻闻…','くんくん…'):say('把勺子送到嘴边吧。','スプーンを口元へ。')
  }else if(mode==='nap'){
   line=say('呼…让我再睡一会儿。','すぅ…もう少しだけ。')
-  action=say('轻轻叫醒','そっと起こす')
  }else if(mode==='toy'){
   title=say('抓到 '+count+' 次',count+' 回キャッチ')
   line=say('把绒球移到我爪边！','前足のそばで振ってね！')
-  action=say('晃一下','ひと振り')
  }
- reply.disabled=mode==='food'&&(tray.n===3||tray.age<=.72||oneBite)
  $('rotateHint').hidden=mode!=='idle'
- const key=[title,line,action].join('|')
+ const key=[title,line].join('|')
  if(previousLine===key&&tip.textContent===line)return
  previousLine=key
- caption.textContent=title;tip.textContent=line;reply.textContent=action
- reply.hidden=!action;bubble.classList.toggle('satisfied',mode==='food'&&tray.n===3)
+ caption.textContent=title;tip.textContent=line
+ bubble.classList.toggle('satisfied',mode==='food'&&tray.n===3)
  if(!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
   tip.animate?.([{opacity:.6,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:180})
 }
-reply.onclick=()=>{
- const mode=bubbleMode()
- if(mode==='flip')return
- if(mode==='food'){
-  if(tray.n===3||tray.age<=.72||oneBite)return
-  oneBite=true
- }else if(mode==='toy'){
-  const [x,y,r]=headPoint()
-  target.x=x+(ball.x>x?-.39:.39)*r;target.y=y+1.8*r
- }else if(mode==='nap')wake()
- else if(mode==='pet'){if(gesture)scratch();else rub.onclick()}
- else if(mode==='idle'){
-  const go=prompts[promptIndex][4]
-  promptIndex=(promptIndex+1)%prompts.length
-  go()
- }else rub.onclick()
- refreshBubble()
-}
+
 refreshBubble()
 
 onresize=draw;window.addEventListener?.("resize",()=>{if(feeding)parkSpoon()});draw()

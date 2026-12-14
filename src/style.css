@@ -14,12 +14,10 @@ body{margin:0;background:linear-gradient(#d2e2ee,#a3b9d5);font:14px system-ui;co
 #bubble .who{display:flex;gap:7px;align-items:center;font-size:12px;color:#9a573e;font-weight:650}
 #bubble svg{width:19px;height:19px;color:#d58062;transform:rotate(-16deg)}
 #bubble #tip{display:block;line-height:1.55;font-size:clamp(14px,1.25vw,17px);font-weight:550;margin:8px 0 2px;overflow-wrap:anywhere}
-#bubble #reply{pointer-events:auto;margin:9px 0 0;padding:7px 13px;color:white;background:#386576;font-size:13px;transition:transform .15s,background .15s}
-#reply:after{content:"  ›";margin-left:6px}#bubble #reply:hover{background:#285361;transform:translateY(-2px)}
 #bubble.satisfied svg{color:#e24f69}
-@media(max-width:800px),(max-aspect-ratio:1/1){#bubble{left:2.6vw;padding:10px 12px;width:22vw;min-width:107px;border-radius:16px 16px 5px 16px}#bubble #tip{font-size:13px;margin-top:5px}#bubble #reply{font-size:12px;padding:6px 8px;margin-top:5px}#bubble .who{font-size:11px;gap:4px}#bubble svg{width:15px;height:15px}}
+@media(max-width:800px),(max-aspect-ratio:1/1){#bubble{left:2.6vw;padding:10px 12px;width:22vw;min-width:107px;border-radius:16px 16px 5px 16px}#bubble #tip{font-size:13px;margin-top:5px}#bubble .who{font-size:11px;gap:4px}#bubble svg{width:15px;height:15px}}
 @media(max-aspect-ratio:4/5){#bubble{top:35%;width:29vw;max-width:147px;left:2vw;padding:9px}#bubble #tip{font-size:12px}#bubble:after{right:-8px;border-left-width:9px}}
-@media(max-height:480px){#bubble{top:58%;width:23vw;max-width:182px;padding:8px 11px}#bubble #tip{font-size:12px;margin:3px 0}#bubble #reply{font-size:11px;margin:1px 0;padding:5px 9px}}
+@media(max-height:480px){#bubble{top:58%;width:23vw;max-width:182px;padding:8px 11px}#bubble #tip{font-size:12px;margin:3px 0}}
 
 
-#rotateHint:not([hidden]){display:block;color:#57717f;font-size:11px;margin-top:11px}#bubble #reply:disabled{transform:none;background:#587686}@media(max-height:530px),(max-width:610px){#rotateHint:not([hidden]){display:none}}
+#rotateHint:not([hidden]){display:block;color:#57717f;font-size:11px;margin-top:11px}@media(max-height:530px),(max-width:610px){#rotateHint:not([hidden]){display:none}}

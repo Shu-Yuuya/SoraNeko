@@ -1,6 +1,6 @@
 process.chdir(require('path').resolve(__dirname,'..','dist'))
 require('fs').mkdirSync('CatWork',{recursive:true})
-const fs=require('fs'),s=fs.readFileSync('SoraCozy.html','utf8').split('<script>')[1].split('</script>')[0]
+const fs=require('fs'),s=fs.readFileSync('SoraPurr.html','utf8').split('<script>')[1].split('</script>')[0]
 new Function(s)
 const NodeFilter={SHOW_TEXT:4},state={},localStorage={getItem:n=>state[n],setItem:(n,v)=>state[n]=v}
 let heart={style:{}},rub={style:{},setPointerCapture(){}},follow={}
@@ -90,8 +90,10 @@ for(let breed=0;breed<3;breed++){
  c.onpointermove({clientX:80,clientY:200});run(63)
  check(tray.total===1&&spoon.out.every(Number.isFinite),'stop when away')
  offer();run(63)
- check(tray.total===3&&nodes.length===countBefore+3,'finish one serving')
- run(76);check(tray.n===0&&tray.total===3,'refill')
+ check(tray.total===3&&nodes.length===countBefore+4,'finish one serving')
+ check(tray.track.gain.gain.value===.92&&voice.id==='head','soft meal')
+ check(voice.start>=tray.track.start+tray.track.duration+.11,'no overlap')
+ run(76);check(nodes.length===countBefore+4,'exactly one meow');check(tray.n===0&&tray.total===3,'refill')
  $('feed').onclick()
  check(!feeding&&a===1.57&&!$('feed').disabled,'restored')
  $('feed').onclick();$('toy').onclick();check(!feeding&&game,'switch toy');$('toy').onclick()
@@ -101,11 +103,10 @@ for(let i=0;i<9;i++){
  const b=buffer('lick'+i)
  check(b.sampleRate===44100&&b.numberOfChannels===2&&Math.max(...levels['lick'+i])>.3,'stereo')
 }
-setLang('zh');run(100);reply.onclick();run(4);check(elapsed<.5,'bubble pet')
-run(105);feedBtn.onclick();run(20);reply.onclick();run(100)
-check(tray.total===1&&feeding,'one bite')
-setLang('ja');run(3);check(reply.textContent.includes('ひと口'),'ja bubble')
-feedBtn.onclick();$('nap').onclick();run(9);reply.onclick();check(!sleeping,'wake')
+setLang('zh');run(100);rub.onclick();run(4);check(tip.textContent.includes('呼噜'),'pet status')
+run(105);feedBtn.onclick();run(20);setLang('ja');run(3)
+check(tip.textContent.includes('スプーン'),'ja bubble')
+feedBtn.onclick();$('nap').onclick();run(9);$('nap').onclick();check(!sleeping,'wake')
 console.log('bubble and stereo passed')
 switchBreed(0);reset(-.43);rub.onclick();run(20);snap(0);scratchBtn.onclick();run(23);snap(1)
 setLang('ja');flipButton.onclick();if(!tip.textContent.includes('見てて'))throw Error('status')
