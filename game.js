@@ -23,14 +23,14 @@ function setLang(n){
 }
 setLang(lang)
 
-let bytes=Uint8Array.from(atob('{{asset:models/SoraTouch.glb}}'),s=>s.charCodeAt(0)),len=new DataView(bytes.buffer).getUint32(12,true),j=JSON.parse(new TextDecoder().decode(bytes.slice(20,20+len))),start=len+28;
-const breedFiles=[bytes,...["{{asset:models/Lantern.glb}}", "{{asset:models/AmericanTabbyPlus.glb}}"]]
+let bytes=Uint8Array.from(atob(soraData['models/SoraTouch.glb']),s=>s.charCodeAt(0)),len=new DataView(bytes.buffer).getUint32(12,true),j=JSON.parse(new TextDecoder().decode(bytes.slice(20,20+len))),start=len+28;
+const breedFiles=[bytes,...[soraData['models/Lantern.glb'], soraData['models/AmericanTabbyPlus.glb']]]
 const breedNames=['SoraTouch.glb','Lantern.glb','AmericanTabbyPlus.glb']
 const breedSelect=document.getElementById('breed')
 let breedIndex=0
 save.onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([breedFiles[breedIndex]],{type:'model/gltf-binary'}));a.download=breedNames[breedIndex];a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 let gl=c.getContext('webgl',{antialias:true});
-if(!gl){breedSelect.hidden=true;document.getElementById('audioBar').remove();document.querySelectorAll('footer button').forEach(b=>b.remove());c.style.background='center / contain no-repeat url(data:image/png;base64,{{asset:preview.png}})';document.querySelector('header').innerText=tr("Sora · 静态预览");document.querySelectorAll('details button:not(#save),#pad,#seek').forEach(e=>e.remove())}else{
+if(!gl){breedSelect.hidden=true;document.getElementById('audioBar').remove();document.querySelectorAll('footer button').forEach(b=>b.remove());c.style.background='center / contain no-repeat url(assets/preview.png)';document.querySelector('header').innerText=tr("Sora · 静态预览");document.querySelectorAll('details button:not(#save),#pad,#seek').forEach(e=>e.remove())}else{
 let p=gl.createProgram();
 function sh(t,s){let a=gl.createShader(t);gl.shaderSource(a,s);gl.compileShader(a);if(!gl.getShaderParameter(a,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(a));gl.attachShader(p,a)}
 sh(gl.VERTEX_SHADER,`attribute vec3 pos,n,col;uniform vec4 rot;uniform float edge,flatColor,fineCoat;uniform vec2 size;varying vec3 color;
@@ -93,7 +93,7 @@ function pointer(e){
 }
 
 const $=id=>document.getElementById(id), tip=$('tip'),fx=$('fx'),ctx=fx.getContext('2d')
-const bank={lick6:"{{asset:audio/lick6.wav}}",lick7:"{{asset:audio/lick7.wav}}",lick8:"{{asset:audio/lick8.wav}}",lick3:"{{asset:audio/lick3.wav}}",lick4:"{{asset:audio/lick4.wav}}",lick5:"{{asset:audio/lick5.wav}}",music:"{{asset:audio/window-seat.wav}}",lick0:"{{asset:audio/lick0.wav}}",lick1:"{{asset:audio/lick1.wav}}",lick2:"{{asset:audio/lick2.wav}}","hello": "{{asset:audio/hello.wav}}", "wake": "{{asset:audio/wake.wav}}", "paw": "{{asset:audio/paw.wav}}", "play": "{{asset:audio/play.wav}}", "hello2": "{{asset:audio/hello2.wav}}", "caught": "{{asset:audio/caught.wav}}", "purr": "{{asset:audio/purr.wav}}", "head": "{{asset:audio/head.wav}}", "chin": "{{asset:audio/chin.wav}}"}
+const bank={lick6:soraData['audio/lick6.wav'],lick7:soraData['audio/lick7.wav'],lick8:soraData['audio/lick8.wav'],lick3:soraData['audio/lick3.wav'],lick4:soraData['audio/lick4.wav'],lick5:soraData['audio/lick5.wav'],music:soraData['audio/window-seat.wav'],lick0:soraData['audio/lick0.wav'],lick1:soraData['audio/lick1.wav'],lick2:soraData['audio/lick2.wav'],"hello": soraData['audio/hello.wav'], "wake": soraData['audio/wake.wav'], "paw": soraData['audio/paw.wav'], "play": soraData['audio/play.wav'], "hello2": soraData['audio/hello2.wav'], "caught": soraData['audio/caught.wav'], "purr": soraData['audio/purr.wav'], "head": soraData['audio/head.wav'], "chin": soraData['audio/chin.wav']}
 const levels={"hello":[0.123,0.192,0.212,0.205,0.224,0.261,0.145,0.267,0.593,0.84,0.997,1.0,0.954,1.0,0.968,0.859,0.82,0.776,0.763,0.756,0.744,0.767,0.89,1.0,0.894,0.67,0.526,0.482,0.474,0.446,0.392,0.313,0.259,0.224,0.122,0.048,0.006],"wake":[0.069,0.102,0.141,0.222,0.284,0.881,1.0,1.0,1.0,0.988,0.942,0.958,0.982,1.0,0.982,0.977,0.983,0.936,0.873,0.812,0.779,0.783,0.801,0.834,0.852,0.864,0.785,0.665,0.625,0.581,0.57,0.541,0.504,0.457,0.418,0.406,0.359,0.26,0.2,0.089,0.07,0.052,0.024,0.004],"paw":[0.149,0.266,0.317,0.393,0.364,0.356,0.286,0.592,0.494,0.73,0.958,1.0,1.0,1.0,0.992,0.884,0.828,0.677,0.619,0.605,0.582,0.409,0.337,0.299,0.254,0.175,0.089,0.025,0.003],"play":[0.111,0.159,0.16,0.165,0.161,0.175,0.2,0.398,0.44,0.441,0.542,0.692,0.853,0.983,1.0,1.0,0.977,1.0,0.998,0.859,0.713,0.738,0.752,0.76,0.801,0.82,0.699,0.507,0.406,0.282,0.221,0.21,0.28,0.117,0.049,0.025,0.007],"hello2":[0.132,0.186,0.193,0.215,0.252,0.256,0.221,0.697,0.791,0.851,0.888,0.901,0.937,1.0,1.0,0.976,1.0,0.869,0.757,0.752,0.756,0.737,0.605,0.479,0.434,0.323,0.189,0.168,0.14,0.175,0.097,0.018],"caught":[0.101,0.264,0.16,0.27,0.541,0.802,0.925,0.968,0.944,0.941,0.883,0.852,0.874,0.859,0.901,1.0,1.0,1.0,0.866,0.613,0.365,0.269,0.217,0.236,0.206,0.163,0.074,0.0],"head":[0,0,0,0.07,0.414,0.8,0.925,0.968,0.944,0.941,0.883,0.852,0.874,0.859,0.901,1.0,1.0,1.0,0.866,0.613,0.365,0.269,0.217,0.236,0.206,0.163,0.074,0.0],"chin":[0.069,0.102,0.141,0.222,0.284,0.881,1.0,1.0,1.0,0.988,0.942,0.958,0.982,1.0,0.982,0.977,0.983,0.936,0.873,0.812,0.779,0.783,0.801,0.834,0.852,0.864,0.785,0.665,0.625,0.581,0.57,0.541,0.504,0.457,0.418,0.406,0.359,0.26,0.2,0.089,0.07,0.052,0.024,0.004]}
 const muteBtn=$('muteBtn'),volume=$('volume'),callBtn=$('callBtn')
 let ac,master,muted=false,cache={},bed=null,bedName='',voice=null,seq=0,callAge=4,openMouth=0
@@ -307,7 +307,7 @@ function pick(e){
 }
 let pull=0,ft=9,oldA=0,oldH=0,oldZ=1,handTime=0,gesture=0
 const flipButton=$('flip')
-const hands=['{{asset:models/HeadPat.glb}}','{{asset:models/ChinScratch.glb}}'].map(encoded=>{
+const hands=[soraData['models/HeadPat.glb'],soraData['models/ChinScratch.glb']].map(encoded=>{
  let bytes=Uint8Array.from(atob(encoded),s=>s.charCodeAt(0)),len=new DataView(bytes.buffer).getUint32(12,true),g=JSON.parse(new TextDecoder().decode(bytes.slice(20,20+len)))
  function read(i){let b=g.bufferViews[i],T=i===3?Uint16Array:Float32Array;return new T(bytes.buffer,28+len+b.byteOffset,b.byteLength/T.BYTES_PER_ELEMENT)}
  let P=read(0),N=read(1),C=read(2),F=read(3),vbo=gl.createBuffer(),ibo=gl.createBuffer(),out=new Float32Array(P.length*3)
