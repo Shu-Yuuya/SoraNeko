@@ -441,7 +441,7 @@ function parkSpoon(){
  const [x,y,r]=mouthPoint()
  tray.x=tray.gx=Math.min(c.clientWidth-.4*r,x+1.16*r)
  tray.y=tray.gy=y+.61*r
- tray.input=false;tray.dwell=0
+ tray.input=false;tray.dwell=0;tray.contact=null
 }
 function steerFood(e){
  const [x,y,r]=mouthPoint()
@@ -496,12 +496,21 @@ function updateMeal(dt){
  tray.x+=(tray.gx-tray.x)*k;tray.y+=(tray.gy-tray.y)*k
  const dist=Math.hypot(tray.x-x,tray.y-y)/r
  const goalDist=Math.hypot(tray.gx-x,tray.gy-y)/r
- const close=tray.input&&tray.n<3&&dist<.46&&goalDist<.49
+ // Keep the contact point stable as the animated muzzle dips toward the spoon.
+ if(!tray.input||tray.n===3)tray.contact=null
+ else if(tray.contact){
+  const away=Math.hypot(tray.gx-tray.contact.x,tray.gy-tray.contact.y)/r
+  if(away>.61&&goalDist>.52)tray.contact=null
+ }else if(dist<.46&&goalDist<.49)tray.contact={x,y}
+ const close=!!tray.contact
  tray.near+=(ease((1.03-dist)/.71)-tray.near)*k
  const lock=close||t<.22
  tray.dock+=((lock?1:0)-tray.dock)*k
  pointer({clientX:tray.x,clientY:tray.y})
- tx*=1-.87*tray.near;ty*=1-.83*tray.near
+ const follow=1-Math.exp(-dt*14)
+ tray.lookX=((tray.lookX||0)*(1-follow)+tx*(1-.87*tray.near)*follow)
+ tray.lookY=((tray.lookY||0)*(1-follow)+ty*(1-.83*tray.near)*follow)
+ tx=tray.lookX;ty=tray.lookY
  focus+=(.78-focus)*k
  if(close&&t>.72&&sleepMix<.17&&mealTime>.3){
   tray.dwell+=dt
@@ -950,6 +959,7 @@ function switchBreed(index){
  bindCoat()
  gl.uniform1f(gl.getUniformLocation(p,'fineCoat'),index===1?2:index?1:0)
  breedIndex=index
+ if(feeding){tray.contact=null;tray.dwell=0}
  pose(time);draw()
  try{localStorage.setItem('sora-breed',String(index))}catch{}
 }
