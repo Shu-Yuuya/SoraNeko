@@ -1,5 +1,5 @@
 
-const jp={"拖动空白处旋转":"背景をドラッグして回転","收起勺子":"スプーンをしまう","投喂":"おやつ","三文鱼来啦！":"サーモンだよ！","吃光啦，喵～":"ごちそうさま、にゃ～","♫ 音乐":"♫ 音楽","♫ 音乐关":"♫ 音楽オフ","音乐音量":"音楽の音量","猫咪品种":"猫種","伯曼猫":"バーマン","小黑猫":"黒ねこちゃん","橘白美短":"茶白アメショ","后空翻":"バク宙","起飞！":"ジャンプ！","看好了，只翻一次！":"見ててね、一回だけだよ！","稳稳落地！":"着地成功！","叫小空": "ソラを呼ぶ", "静音": "ミュート", "小空的音量": "ソラの音量", "摸摸头": "頭をなでる", "挠下巴": "あごをなでる", "击掌": "ハイタッチ", "逗猫棒": "猫じゃらし", "打个盹": "お昼寝", "设置与来源": "設定・クレジット", "动画进度": "アニメーションの再生位置", "关闭跟随": "視線追従をオフ", "暂停动作": "一時停止", "显示骨架": "ボーンを表示", "正面": "正面", "侧面": "横から", "复位": "視点を戻す", "关闭描边": "輪郭線をオフ", "自动旋转": "自動回転", "导出基础 GLB": "基本モデルを保存（GLB）", "实录来源 · Wikimedia Commons": "録音素材 · Wikimedia Commons", "摸头采用 Dan Crosby 的短叫，挠下巴采用 Tobias Puderer 的长叫。猫叫经剪辑、滤波、重采样及音量调整，录音改编沿用": "頭をなでたときの短い鳴き声は Dan Crosby、あごをかいたときの長い鳴き声は Tobias Puderer による録音です。鳴き声は切り出し、フィルター処理、リサンプリング、音量調整を行いました。加工後の音源にも同じライセンスを適用しています。", "· Mysid，公有领域。仅在打盹时播放，经过滤波与交叉淡化处理。": "· Mysid（パブリックドメイン）。フィルター処理とクロスフェードを施し、お昼寝のときだけ再生します。", "Sora · 静态预览": "Sora · 静止画プレビュー", "开启跟随": "視線追従をオン", "开启声音": "ミュート解除", "音频不可用": "音声を再生できません", "小空听到你啦": "ソラが気づいたよ", "轻点小空，叫醒它": "ソラをタップして起こそう", "摸头、挠下巴或碰前爪 · 拖动空白处旋转": "頭・あご・前足にタッチ · 背景をドラッグして回転", "收起逗猫棒": "猫じゃらしをしまう", "啪！和小空击掌了": "ソラとハイタッチ！", "小空抬起了下巴…": "ソラがあごを上げたよ", "叫醒小空": "ソラを起こす", "播放动作": "再生", "隐藏骨架": "ボーンを隠す", "开启描边": "輪郭線をオン", "暂停": "回転を止める", "小空陪伴 · Sora": "ソラといっしょ · Sora", "小空": "ソラ"},rev=new Map(Object.entries(jp).map(([a,b])=>[b,a]))
+const jp={"拖动空白处旋转":"背景をドラッグして回転","收起勺子":"スプーンをしまう","投喂":"おやつ","三文鱼来啦！":"サーモンだよ！","吃光啦，喵～":"ごちそうさま、にゃ～","♫ 音乐":"♫ 音楽","♫ 音乐关":"♫ 音楽オフ","音乐音量":"音楽の音量","猫咪品种":"猫種","伯曼猫":"バーマン","小黑猫":"黒ねこちゃん","橘白美短":"茶白アメショ","后空翻":"バク宙","起飞！":"ジャンプ！","看好了，只翻一次！":"見ててね、一回だけだよ！","稳稳落地！":"着地成功！","叫小空": "ソラを呼ぶ", "静音": "ミュート", "小空的音量": "ソラの音量", "摸摸头": "頭をなでる", "挠下巴": "あごをなでる", "击掌": "ハイタッチ", "逗猫棒": "猫じゃらし", "打个盹": "お昼寝", "设置与来源": "設定・クレジット", "动画进度": "アニメーションの再生位置", "关闭跟随": "視線追従をオフ", "暂停动作": "一時停止", "显示骨架": "ボーンを表示", "正面": "正面", "侧面": "横から", "复位": "視点を戻す", "关闭描边": "輪郭線をオフ", "自动旋转": "自動回転", "导出基础 GLB": "基本モデルを保存（GLB）", "实录来源 · Wikimedia Commons": "録音素材 · Wikimedia Commons", "摸头采用 Dan Crosby 的短叫，挠下巴采用 Tobias Puderer 的长叫。猫叫经剪辑、滤波、重采样及音量调整，录音改编沿用": "頭をなでたときの短い鳴き声は Dan Crosby、あごをかいたときの長い鳴き声は Tobias Puderer による録音です。鳴き声は切り出し、フィルター処理、リサンプリング、音量調整を行いました。加工後の音源にも同じライセンスを適用しています。", "· Mysid，公有领域。仅在打盹时播放，经过滤波与交叉淡化处理。": "· Mysid（パブリックドメイン）。フィルター処理とクロスフェードを施し、お昼寝のときだけ再生します。", "Sora · 静态预览": "Sora · 静止画プレビュー", "开启跟随": "視線追従をオン", "开启声音": "音をオン", "音频不可用": "音声を再生できません", "小空听到你啦": "ソラが気づいたよ", "轻点小空，叫醒它": "ソラをタップして起こそう", "摸头、挠下巴或碰前爪 · 拖动空白处旋转": "頭・あご・前足にタッチ · 背景をドラッグして回転", "收起逗猫棒": "猫じゃらしをしまう", "啪！和小空击掌了": "ソラとハイタッチ！", "小空抬起了下巴…": "ソラがあごを上げたよ", "叫醒小空": "ソラを起こす", "播放动作": "再生", "隐藏骨架": "ボーンを隠す", "开启描边": "輪郭線をオン", "暂停": "回転を止める", "小空陪伴 · Sora": "ソラといっしょ · Sora", "小空": "ソラ"},rev=new Map(Object.entries(jp).map(([a,b])=>[b,a]))
 let lang=(navigator.language||'').startsWith('ja')?'ja':'zh'
 try{let n=localStorage.getItem('sora-lang');if(n==='ja'||n==='zh')lang=n}catch{}
 function tr(key){return lang==='ja'?(jp[key]||key):key}
@@ -131,27 +131,66 @@ musicVol.oninput=()=>{musicUI();unlock()}
 function level(){
  if(music)mixMusic()
  let off=muted||+volume.value===0
- muteBtn.textContent=off?tr("开启声音"):tr("静音")
- muteBtn.setAttribute('aria-pressed',String(off))
+ audioUI()
  volume.setAttribute('aria-valuetext',volume.value+'%')
  if(master&&off)clearCalls(.04);if(master)master.gain.setTargetAtTime(off||document.hidden?0:.78*volume.value/100,ac.currentTime,.025)
  try{localStorage.setItem('sora-voice-v1',JSON.stringify({muted,volume:volume.value}))}catch{}
 }
-function unlock(){
- if(!ac){
- let A=window.AudioContext||window.webkitAudioContext
- if(!A){muteBtn.textContent=tr("音频不可用");return}
- try{ac=new A();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);level()}catch{ac=null;return}
- }
- if(ac.state==='suspended')ac.resume().catch(()=>{})
- mixMusic()
+function audioReady(){
+ return ac?.state==='running'&&!muted&&+volume.value>0
 }
-document.addEventListener('pointerdown',unlock,true)
-document.addEventListener('keydown',unlock,true)
-document.addEventListener('visibilitychange',()=>{level();if(ac){if(document.hidden)clearCalls(.04);if(document.hidden)ac.suspend().catch(()=>{});else ac.resume().catch(()=>{})}})
+function audioUI(){
+ const ready=audioReady()
+ muteBtn.textContent=tr(ready?'静音':'开启声音')
+ muteBtn.setAttribute('aria-pressed',String(!ready))
+ muteBtn.classList.toggle('on',!ready)
+}
+function unlock(){
+ if(document.hidden)return
+ // Ask WebKit for a media playback session on a user gesture.
+ try{
+  if(!muted&&navigator.audioSession&&navigator.audioSession.type!=='playback')
+   navigator.audioSession.type='playback'
+ }catch{}
+ if(!ac||ac.state==='closed'){
+  const A=window.AudioContext||window.webkitAudioContext
+  if(!A){muteBtn.textContent=tr("音频不可用");return}
+  try{
+   if(ac){music=null;goal=-1;bed=null;bedName='';voice=null;calls.length=0}
+   ac=new A();master=ac.createGain();master.gain.value=0;master.connect(ac.destination)
+   ac.onstatechange=audioUI
+   level()
+  }catch{ac=null;muteBtn.textContent=tr("音频不可用");return}
+ }
+ if(ac.state==='suspended'||ac.state==='interrupted'){
+  try{ac.resume().then(audioUI,audioUI)}catch{audioUI()}
+ }
+ mixMusic();audioUI()
+}
+function activateAudio(e){
+ if(e?.target===muteBtn||audioReady())return
+ unlock()
+}
+for(const event of ['pointerdown','pointerup','touchend','click','keydown'])
+ document.addEventListener(event,activateAudio,{capture:true,passive:true})
+function restoreAudio(){
+ if(ac&&!document.hidden){unlock();level()}
+}
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden){restoreAudio();return}
+ level()
+ if(ac){clearCalls(.04);if(ac.state==='running')ac.suspend().catch(()=>{})}
+})
+window.addEventListener?.('pageshow',restoreAudio)
+window.addEventListener?.('focus',restoreAudio)
 level()
-muteBtn.onclick=()=>{unlock();muted=!muted;if(!+volume.value){volume.value=55;muted=false}level();}
-volume.oninput=()=>{unlock();muted=false;level()}
+muteBtn.onclick=()=>{
+ muted=audioReady()
+ if(!+volume.value){volume.value=55;muted=false}
+ unlock();level()
+}
+volume.oninput=()=>{muted=false;unlock();level()}
+
 function buffer(id){
  if(!cache[id]){
  const s=atob(bank[id]),stereo=id.startsWith('lick'),channels=stereo?2:1
