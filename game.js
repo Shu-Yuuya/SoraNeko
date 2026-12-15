@@ -23,7 +23,7 @@ function setLang(n){
 }
 setLang(lang)
 
-let bytes=Uint8Array.from(atob(soraData['models/SoraTouch.glb']),s=>s.charCodeAt(0)),len=new DataView(bytes.buffer).getUint32(12,true),j=JSON.parse(new TextDecoder().decode(bytes.slice(20,20+len))),start=len+28;
+let bytes=soraData['models/SoraTouch.glb'],len=new DataView(bytes.buffer).getUint32(12,true),j=JSON.parse(new TextDecoder().decode(bytes.slice(20,20+len))),start=len+28;
 const breedFiles=[bytes,...[soraData['models/Lantern.glb'], soraData['models/AmericanTabbyPlus.glb']]]
 const breedNames=['SoraTouch.glb','Lantern.glb','AmericanTabbyPlus.glb']
 const breedSelect=document.getElementById('breed')
@@ -111,8 +111,18 @@ function musicUI(){
  musicVol.setAttribute('aria-valuetext',musicVol.value+'%')
  try{localStorage.setItem('sora-song',JSON.stringify({on:musicOn,volume:musicVol.value}))}catch{}
 }
+let pendingMusic=false,retryMusic=0
+function loadMusic(){
+ if(bank.music||pendingMusic||!musicOn||Date.now()<retryMusic)return
+ pendingMusic=true
+ getAsset('audio/window-seat.wav').then(data=>{bank.music=data;mixMusic()})
+ .catch(e=>{retryMusic=Date.now()+5000;console.warn(e)})
+ .finally(()=>pendingMusic=false)
+}
+requestAnimationFrame(()=>requestAnimationFrame(loadMusic))
 function mixMusic(){
  if(!ac)return
+ if(!bank.music){loadMusic();return}
  const quiet=(feeding&&(tray.age<.72||tray.dwell>0))||calls.some(c=>c.start+c.duration>ac.currentTime)
  const target=musicOn&&!muted&&!document.hidden?musicVol.value*.0048*(quiet?.32:1):0
  if(target&&!music){
@@ -193,12 +203,12 @@ volume.oninput=()=>{muted=false;unlock();level()}
 
 function buffer(id){
  if(!cache[id]){
- const s=atob(bank[id]),stereo=id.startsWith('lick'),channels=stereo?2:1
+ const s=bank[id],stereo=id.startsWith('lick'),channels=stereo?2:1
  const frames=s.length/(2*channels),buf=ac.createBuffer(channels,frames,stereo?44100:24000)
  for(let ch=0;ch<channels;ch++){
   const d=buf.getChannelData(ch)
   for(let i=0,k=ch*2;i<frames;i++,k+=channels*2){
-   const v=s.charCodeAt(k)+256*s.charCodeAt(k+1)
+   const v=s[k]+256*s[k+1]
    d[i]=(v>32767?v-65536:v)/32768
   }
  }
@@ -347,7 +357,7 @@ function pick(e){
 let pull=0,ft=9,oldA=0,oldH=0,oldZ=1,handTime=0,gesture=0
 const flipButton=$('flip')
 const hands=[soraData['models/HeadPat.glb'],soraData['models/ChinScratch.glb']].map(encoded=>{
- let bytes=Uint8Array.from(atob(encoded),s=>s.charCodeAt(0)),len=new DataView(bytes.buffer).getUint32(12,true),g=JSON.parse(new TextDecoder().decode(bytes.slice(20,20+len)))
+ let bytes=encoded,len=new DataView(bytes.buffer).getUint32(12,true),g=JSON.parse(new TextDecoder().decode(bytes.slice(20,20+len)))
  function read(i){let b=g.bufferViews[i],T=i===3?Uint16Array:Float32Array;return new T(bytes.buffer,28+len+b.byteOffset,b.byteLength/T.BYTES_PER_ELEMENT)}
  let P=read(0),N=read(1),C=read(2),F=read(3),vbo=gl.createBuffer(),ibo=gl.createBuffer(),out=new Float32Array(P.length*3)
  for(let i=0;i<C.length;i+=3)out.set(C.subarray(i,i+3),i*3+6)
@@ -903,12 +913,35 @@ c.onpointerleave=withdraw
 c.onpointercancel=()=>{if(feeding)parkSpoon();drag=false;releaseTouch();aim=false}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&feeding)parkSpoon()})
 c.onwheel=e=>{if(feeding||ft<duration)return;z=Math.max(.6,Math.min(2.6,z*Math.exp(-e.deltaY*.001)));draw()}
+let wantedBreed=0
+const breedRequests=new Map()
 function switchBreed(index){
  if(!Number.isInteger(index)||index<0||index>=breedFiles.length)index=0
  breedSelect.value=String(index)
+ wantedBreed=index
+ const status=document.getElementById('breedStatus')
+ status.hidden=true
  if(index===breedIndex)return
- let file=breedFiles[index]
- if(typeof file==='string')file=breedFiles[index]=Uint8Array.from(atob(file),c=>c.charCodeAt(0))
+ const file=breedFiles[index]
+ if(!file){
+  status.hidden=false
+  status.textContent=lang==='ja'?'猫を読み込み中…':'正在加载猫咪…'
+  if(!breedRequests.has(index)){
+   const path=index===1?'models/Lantern.glb':'models/AmericanTabbyPlus.glb'
+   breedRequests.set(index,getAsset(path).then(data=>{
+    if(new DataView(data.buffer).getUint32(0,true)!==0x46546c67)throw Error(path)
+    breedFiles[index]=data
+    if(wantedBreed===index)switchBreed(index)
+   }).catch(e=>{
+    console.warn(e)
+    if(wantedBreed!==index)return
+    breedSelect.value=String(wantedBreed=breedIndex)
+    status.textContent=lang==='ja'?'もう一度選択してください':'加载失败，请重新选择'
+    setTimeout(()=>{if(wantedBreed===breedIndex)status.hidden=true},3500)
+   }).finally(()=>breedRequests.delete(index)))
+  }
+  return
+ }
  bytes=file
  len=new DataView(file.buffer).getUint32(12,true)
  start=28+len
